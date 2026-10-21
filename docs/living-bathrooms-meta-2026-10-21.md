@@ -6,11 +6,11 @@ The 21 October 2026 revision gives Richard a proposal to review with Sid. It foc
 
 The current Richard brief was read from the live business WhatsApp conversation. The public business identity, showroom, design/supply offering and installation wording were checked at https://livingbathrooms.co.uk/ on 21 October.
 
-- Proposed management starts from £300/month, with final scope and terms to agree. This is an indicative starting price, not a recorded commercial acceptance.
+- Jack confirmed on 21 October that management is £300/month, separate from Meta spend. This replaces the earlier provisional “from £300” wording. Sid's acceptance is not claimed.
 - Proposed Meta spend is separate at £20/day, equivalent to £600 over a 30-day planning period.
-- The combined 30-day planning figure starts from £900, subject to final scope.
+- The combined 30-day planning figure is £900: £300 monthly management plus £600 Meta spend.
 - The form screens self-reported answers. Sid's team owns personal qualification, consultations, quotes and sales follow-up.
-- A new website, full CRM implementation and automated messaging are not implied by the starting Meta management fee.
+- A new website, full CRM implementation and automated messaging are not implied by the Meta management fee.
 - There are no lead-volume, cost-per-lead, customer or return forecasts. The 30/60/90-day plan describes review points, not a minimum contract.
 
 The old approximate £600 management figure and speculative enquiry forecasts were removed. Website photography is attributed to the Living Bathrooms site and is not represented as evidence of completed installations. The six portfolio examples show website work rather than advertising results.
@@ -33,4 +33,4 @@ Final live deployment receipt and parity verification are recorded in the task h
 
 ## Next owner and action
 
-Jack can share the finished link with Richard. Richard reviews the proposed scope and pricing with Sid. Before a campaign launches, agree the fee and terms, area/capacity, exact installation offer, approved imagery/copy, Meta access, enquiry delivery and named lead owner. No message has been sent, no advertising has launched, and no client acceptance or commercial result is claimed.
+Jack can share the finished link with Richard. Richard reviews the proposed scope and pricing with Sid. Before a campaign launches, agree the launch terms at the stated £300 monthly management fee, area/capacity, exact installation offer, approved imagery/copy, Meta access, enquiry delivery and named lead owner. No message has been sent, no advertising has launched, and no client acceptance or commercial result is claimed.
