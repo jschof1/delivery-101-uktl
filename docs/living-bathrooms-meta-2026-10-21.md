@@ -17,11 +17,11 @@ The old approximate £600 management figure and speculative enquiry forecasts we
 
 ## Release target
 
-Deploy only the `living-bathrooms/` directory to Cloudflare Pages project `delivery-101-uktl`, using the dedicated `living-bathrooms-meta` preview branch. Its stable share URL is https://living-bathrooms-meta.delivery-101-uktl.pages.dev/ once the deployment succeeds. Do not overwrite that project's production branch.
+The provider resolves this release to the existing `codex/living-bathrooms-proposal` preview branch of Cloudflare Pages project `delivery-101-uktl`. Its stable share URL is https://codex-living-bathrooms-propo.delivery-101-uktl.pages.dev/living-bathrooms/. Keep the `living-bathrooms/` directory in the published root so both Git builds and direct uploads serve the same path. Do not overwrite the project's production branch.
 
-The historical `living-bathrooms-proposal.pages.dev` page remains reachable but its project is absent from the connected Cloudflare account. This revision therefore has a distinct share URL. `noindex, nofollow` is retained in HTML, HTTP headers and robots policy; it is not access control.
+The historical `living-bathrooms-proposal.pages.dev` page remains reachable but its project is absent from the connected Cloudflare account. An explicit attempt to create a new `living-bathrooms-meta` preview address returned the existing source branch alias instead; the new address returned 404. The proposal metadata therefore uses the actual provider-confirmed branch address. This revision therefore has a distinct share URL. `noindex, nofollow` is retained in HTML, HTTP headers and robots policy; it is not access control.
 
-Source is owned by the existing `codex/living-bathrooms-proposal` branch of `jschof1/delivery-101-uktl`. A source push also creates the repository's normal branch preview; the intended client link above serves only the proposal directory.
+Source is owned by the existing `codex/living-bathrooms-proposal` branch of `jschof1/delivery-101-uktl`. A source push also creates the repository's normal branch preview; the intended client link above points directly to the proposal directory.
 
 ## Verification
 
