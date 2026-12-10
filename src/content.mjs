@@ -259,7 +259,7 @@ export const content = {
     intro: "A short walkthrough of the main moving parts: instant replies, missed calls, reviews and follow-up.",
     play: "Play the video",
     length: "4 min 27 s",
-    poster: "vsl-poster",
+    poster: "jack-video",
     alt: "Jack Schofield of UK Trade Leads talking to camera",
     title: "UK Trade Leads explainer video",
     caption: "From November 2025, so it quotes the price at the time, £297 a month. The plan on this page is **£197 a month**.",
