@@ -72,7 +72,6 @@ export const content = {
   jump: [
     { id: "websites", label: "Websites" },
     { id: "results", label: "Results" },
-    { id: "reviews", label: "Reviews" },
     { id: "app", label: "The app" },
     { id: "after", label: "After launch" },
     { id: "price", label: "Price" },
@@ -117,13 +116,13 @@ export const content = {
         trade: "Damp proofing",
         figure: "+55.6%",
         label: "more clicks from Google search in 28 days",
-        more: "Against the 28 days before. Over a separate 28 days the website logged 22 taps on its phone number and 16 enquiry forms sent.",
+        more: "9 Nov to 6 Dec, against the 28 days before. From 11 Nov to 8 Dec the website logged 22 taps on its phone number and 16 enquiry forms accepted.",
       },
       {
         trade: "Pest control",
         figure: "38 of 49",
         label: "points in their area where they show in Google Maps' top 10",
-        more: "Scanned on 3 December for the search \"pest control\". Clicks from Google search rose 31.8% against the 28 days before.",
+        more: "Scanned on 3 December for the search \"pest control\". Clicks from Google search rose 31.8% from 9 Nov to 6 Dec, against the 28 days before.",
       },
       {
         trade: "Heating",
@@ -146,23 +145,16 @@ export const content = {
     },
   },
 
-  // Excerpts from public reviews on the UK Trade Leads Google profile, with the reviewer's first name.
+  // Our own Google profile: the rating and a link, so a lead can read the reviews at the source.
+  // Add an excerpt to `items` ({ quote, name: first name }) only when Jack has cleared that review for the page.
+  // Never quote a reviewer whose business is behind one of the anonymous result cards.
   reviews: {
     h2: "What clients say on Google",
     rating: "5.0",
     count: "on Google, from 3 reviews",
     link: "Read them on Google",
     note: `Excerpts from reviews on our Google profile, read on ${proofChecked}.`,
-    items: [
-      {
-        quote: "Such an amazing company, not the like corporates, honest, family run and open, always there to help and will highly recommend especially for traders. Thanks Rich and Jack.",
-        name: "David",
-      },
-      {
-        quote: "Ive been using Jack's services for my company and its been great. Highly recommend",
-        name: "Fouad",
-      },
-    ],
+    items: [],
   },
 
   app: {
@@ -184,7 +176,7 @@ export const content = {
       {
         img: "autopilot",
         title: "Quiet quotes get chased",
-        text: "Switch on quote chasing and a quote that goes quiet gets a nudge on day 2, 5 and 10, in your name. You see the wording first and can stop any text.",
+        text: "Switch on quote chasing and mark a job as quoted. If the customer has not replied, they get a nudge on day 2, 5 and 10, in your name. You see the wording first and can stop any text.",
         alt: "Follow-ups on autopilot: quote chasing switched on, with the next texts lined up and a cancel button beside each one.",
       },
       {
@@ -216,14 +208,15 @@ export const content = {
     rows: [
       { when: "Week one", title: "We build and connect it all", text: "Website, Google profile, quote forms, business number and your app. Our target is 7 days from when your details and access are in, and it goes live once you have approved the preview." },
       { when: "Every 5 minutes", title: "The app checks for new activity", text: "Turn on notifications and a new enquiry, missed call or customer reply alerts your phone." },
-      { when: "Every hour", title: "We check your website loads", text: "If it fails twice in a row, our team gets an alert." },
+      { when: "Every hour", title: "We check your website loads", text: "If it fails twice in a row, our team gets an alert to look into it." },
       { when: "Every week", title: "We look for enquiries going quiet", text: "We check your website form and messages are still bringing enquiries in, and flag any that go quiet or start failing. Where we track your Google Maps position, we scan that too." },
-      { when: "When you message", title: "A person replies", text: "We aim to reply within 2 working days, and we confirm the timing of any change to your website." },
-      { when: "Before payment three", title: "We go through your results with you", text: "After your second payment we aim to arrange a call to look at your real enquiries together." },
+      { when: "When you message", title: "A person replies", text: "You deal with Jack or Richard, not a ticket desk. We aim to reply within 2 working days and tell you when any website change will go live." },
+      { when: "Before payment three", title: "We go through your results with you", text: "After your second payment we aim to book a call to go through your real enquiries before payment three." },
     ],
     dfy: {
       h3: "Want us to run the marketing too?",
-      intro: "Done For You is £297 a month. You get everything in Business-in-a-Box, and every month we do the regular work for you:",
+      sub: "Done For You is £297 a month. Open to see what it adds.",
+      intro: "You get everything in Business-in-a-Box, and every month we do the regular work for you:",
       items: [
         "Posts about your jobs on Google and social media. On Google we plan three a week once we have access, and you see the month's plan first",
         "Ongoing SEO work on your website",
@@ -301,7 +294,7 @@ export const content = {
         items: [
           { title: "Google review requests", text: "Ask customers for an honest Google review after a job. Every customer gets the same chance to leave a public review, with a private route for concerns." },
           { title: "Review replies", text: "Automatic replies to new 4 and 5 star Google reviews, in wording you agree. It stays off until you switch it on and needs your Google profile connected. Lower ratings are left for you to answer." },
-          { title: "Starter business cards and leaflets", text: "One starter pack, included once your second monthly payment clears, with a QR code to your feedback and review page." },
+          { title: "Starter business cards and leaflets", text: "One starter pack, included once your second monthly payment clears, or in week one if we agree it on your call. It carries a QR code to your feedback and review page." },
         ],
       },
     ],

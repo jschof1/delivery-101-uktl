@@ -42,6 +42,10 @@
     if (b) b.classList.add("is-on");
   }
 
+  // Tabbing with a keyboard hides the phone action bar (it would cover the item in focus). Touch brings it back.
+  document.addEventListener("keydown", function (e) { if (e.key === "Tab") document.documentElement.classList.add("kbd"); });
+  document.addEventListener("pointerdown", function () { document.documentElement.classList.remove("kbd"); });
+
   // Live count from the public Service Leads Radar status. The built figure stays if this fails.
   var live = document.querySelector("[data-live='radar']");
   if (live && window.fetch) {

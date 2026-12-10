@@ -25,7 +25,7 @@ Whatever is on `main` is the live page. To undo a release, roll back to the prev
 - **Result cards are anonymous** (trade only) until the client has agreed in writing to be named.
 - **The gallery shows current clients only**, as examples of site design, with no results beside a name. The business behind a result card is never in the gallery: keep it on the private held-names list (below) until its written consent is recorded, and keep the line in the results intro that says the two do not overlap. `check.mjs` enforces both.
 - **Only promise what every £197 client gets.** Reply times and the results call are targets ("we aim to"). If a feature needs switching on or connecting (quote chasing, review replies, phone alerts), say so.
-- **Reviews are excerpts** from the UK Trade Leads Google profile, with the reviewer's first name. Leave out a review that names a business we cannot cite.
+- **Google reviews:** the page shows our rating and links to the profile. Add an excerpt (first name only) to `reviews.items` only when Jack has cleared that review, and never from a reviewer whose business is behind an anonymous result card.
 - **Every number has a checked date.** Refresh them within 14 days (`recheckBy` in `content.mjs`); the checker warns when it is overdue.
 - **No promises of jobs, leads or rankings**, no urgency lines, and no labels such as "illustrative".
 - App screens come from the demo account at <https://portal-demo.uktradeleads.com> and are described that way.

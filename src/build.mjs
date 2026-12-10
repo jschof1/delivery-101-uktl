@@ -137,20 +137,17 @@ const html = `<!doctype html>
       <details><summary>${esc(c.results.method.q)}</summary><div class="details__body">${c.results.method.a.map((p) => `<p>${rich(p)}</p>`).join("")}</div></details>
     </div>
     <p class="note band__foot">${rich(c.results.note)}</p>
-  </div>
-</section>
-
-<section class="band band--paper band--tight" id="reviews" aria-labelledby="reviews-h">
-  <div class="wrap reviews">
-    <div class="reviews__head">
-      <h2 id="reviews-h">${esc(c.reviews.h2)}</h2>
-      <p class="reviews__score">${stars}<span><b>${esc(c.reviews.rating)}</b> ${esc(c.reviews.count)}</span></p>
-      <a class="link" href="${c.contact.googleProfile}" target="_blank" rel="noopener">${esc(c.reviews.link)}<span class="vh"> (opens in a new tab)</span></a>
+    <div class="said" id="reviews">
+      <div class="said__head">
+        ${c.reviews.items.length ? `<h3>${esc(c.reviews.h2)}</h3>` : ""}
+        <p class="said__score">${stars}<span><b>${esc(c.reviews.rating)}</b> ${esc(c.reviews.count)}</span></p>
+        <a class="link" href="${c.contact.googleProfile}" target="_blank" rel="noopener">${esc(c.reviews.link)}<span class="vh"> (opens in a new tab)</span></a>
+      </div>${c.reviews.items.length ? `
+      <ul class="quotes">
+        ${c.reviews.items.map((q) => `<li class="quote"><blockquote><p>${esc(q.quote)}</p></blockquote><p class="quote__by"><b>${esc(q.name)}</b> Google review</p></li>`).join("\n        ")}
+      </ul>
+      <p class="note said__note">${esc(c.reviews.note)}</p>` : ""}
     </div>
-    <ul class="quotes">
-      ${c.reviews.items.map((q) => `<li class="quote"><blockquote><p>${esc(q.quote)}</p></blockquote><p class="quote__by"><b>${esc(q.name)}</b> Google review</p></li>`).join("\n      ")}
-    </ul>
-    <p class="note reviews__note">${esc(c.reviews.note)}</p>
   </div>
 </section>
 
@@ -179,14 +176,16 @@ const html = `<!doctype html>
         <p class="radar"><b>${esc(c.after.radar.title)}</b> ${radarText}</p>
       </div>
     </div>
-    <div class="dfy">
-      <div>
-        <h3>${rich(c.after.dfy.h3)}</h3>
-        <p>${rich(c.after.dfy.intro)}</p>
-        <ul class="dfy__list">${c.after.dfy.items.map((i) => `<li>${rich(i)}</li>`).join("")}</ul>
+    <details class="dfy">
+      <summary><span>${esc(c.after.dfy.h3)}<small>${esc(c.after.dfy.sub)}</small></span></summary>
+      <div class="dfy__body">
+        <div>
+          <p>${rich(c.after.dfy.intro)}</p>
+          <ul class="dfy__list">${c.after.dfy.items.map((i) => `<li>${rich(i)}</li>`).join("")}</ul>
+        </div>
+        <figure class="dfy__shot"><img src="/assets/img/app/${c.after.dfy.img}.webp" width="720" height="1032" alt="${esc(c.after.dfy.alt)}" loading="lazy" decoding="async"><figcaption class="note cap">${rich(c.after.dfy.caption)}</figcaption></figure>
       </div>
-      <figure class="dfy__shot"><img src="/assets/img/app/${c.after.dfy.img}.webp" width="720" height="1032" alt="${esc(c.after.dfy.alt)}" loading="lazy" decoding="async"><figcaption class="note cap">${rich(c.after.dfy.caption)}</figcaption></figure>
-    </div>
+    </details>
   </div>
 </section>
 

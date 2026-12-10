@@ -74,12 +74,13 @@ strong, b { font-weight: 700; }
 @media (max-width: 420px) { .top__logo img { width: 128px; height: auto; } .top__call .wide { display: none; } }
 @media (max-width: 360px) { .top__logo img { width: 108px; } .top__in { column-gap: 8px; } }
 .top__call b { white-space: nowrap; }
-@media (max-width: 360px) { .hero h1 { font-size: min(2.35rem, 13vw); } .top__call { padding-inline: 10px; font-size: 0.9rem; gap: 6px; } .btn { padding-inline: 12px; font-size: 0.95rem; } }
+@media (max-width: 360px) { .top__call { padding-inline: 10px; font-size: 0.9rem; gap: 6px; } .btn { padding-inline: 12px; font-size: 0.95rem; } }
 
 /* Hero */
 .hero { overflow: clip; }
 .hero__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: clamp(12px, 4vw, 48px) clamp(40px, 6vw, 72px); }
-.hero h1 { font-size: min(clamp(2.5rem, 9.4vw, 4.1rem), 13vw); font-weight: 700; }
+/* The vw ceilings only bite when text is enlarged: big type can then grow to about double and still fit a phone. */
+.hero h1 { font-size: min(clamp(2.5rem, 9.4vw, 4.1rem), 22vw); font-weight: 700; }
 .hero h1 .y { color: var(--yellow); display: block; }
 .hero__sub { font-size: clamp(1.06rem, 2.3vw, 1.2rem); color: #e6e3da; max-width: 33em; margin-top: 18px; }
 .hero__price { font-size: 1.08rem; color: var(--soft); margin-top: 16px; }
@@ -187,7 +188,7 @@ strong, b { font-weight: 700; }
 .result { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 20px; display: flex; flex-direction: column; }
 .result__trade { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
 .result__trade::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--good); flex: none; }
-.result__n { font-family: var(--font-display); font-weight: 700; font-size: min(clamp(3rem, 9vw, 3.8rem), 17vw); line-height: 0.95; color: var(--yellow); margin-top: 16px; white-space: nowrap; }
+.result__n { font-family: var(--font-display); font-weight: 700; font-size: min(clamp(3rem, 9vw, 3.8rem), 26vw); line-height: 0.95; color: var(--yellow); margin-top: 16px; }
 .result__l { margin-top: 8px; font-weight: 600; line-height: 1.35; }
 .result__more { margin-top: 12px; font-size: 0.93rem; color: #cfd5d1; line-height: 1.5; }
 .method { margin-top: 22px; }
@@ -204,19 +205,22 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .band:not(.band--paper) .details__body { color: #cfd5d1; }
 .details__body > * + * { margin-top: 12px; }
 
-/* Reviews */
-.reviews__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; margin-bottom: 24px; }
-.reviews__head h2 { font-size: clamp(1.9rem, 5vw, 2.6rem); flex: 1 1 14rem; }
-.reviews__score { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 1rem; color: var(--text-2); }
-.reviews__score b { color: var(--text); }
-.stars { display: inline-flex; gap: 2px; color: var(--gold); }
+/* Google reviews, at the foot of the results band */
+.said { margin-top: clamp(36px, 6vw, 56px); padding-top: clamp(26px, 4vw, 38px); border-top: 1px solid var(--line); }
+.said__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; }
+.said .quotes { margin-top: 18px; }
+.said__head h3 { font-size: clamp(1.6rem, 4.4vw, 2.1rem); flex: 1 1 14rem; margin-right: auto; }
+.said__score { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--soft); }
+.said__score b { color: var(--paper); }
+.said .link { text-decoration-color: var(--yellow); }
+.stars { display: inline-flex; gap: 2px; color: var(--yellow); }
 .stars svg { width: 20px; height: 20px; }
 .quotes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-.quote { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.quote { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
 .quote blockquote { font-size: 1.04rem; line-height: 1.55; }
-.quote__by { margin-top: auto; font-size: 0.92rem; color: var(--text-muted); }
-.quote__by b { color: var(--text); display: block; }
-.reviews__note { margin-top: 16px; }
+.quote__by { margin-top: auto; font-size: 0.92rem; color: var(--muted); }
+.quote__by b { color: var(--paper); display: block; }
+.said__note { margin-top: 14px; }
 
 /* App screens */
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(66vw, 250px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 18px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
@@ -241,20 +245,23 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 @media (max-width: 480px) { .rhythm > li { grid-template-columns: 1fr; gap: 2px; } }
 .radar { margin-top: 24px; padding-left: 16px; border-left: 3px solid var(--yellow); font-size: 0.98rem; color: var(--text-2); }
 .radar b { color: var(--text); }
-.dfy { margin-top: clamp(40px, 6vw, 64px); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: clamp(20px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.dfy h3 { font-size: clamp(1.7rem, 4.4vw, 2.2rem); }
-.dfy p { margin-top: 10px; color: var(--text-2); }
+/* Done For You: closed until asked for, so the £197 plan stays the subject of the page */
+.band--paper details.dfy { margin-top: clamp(36px, 6vw, 56px); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding-inline: clamp(18px, 4vw, 36px); }
+.dfy summary { min-height: 72px; padding-block: 18px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 4vw, 1.9rem); line-height: 1.1; }
+.dfy summary small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.98rem; line-height: 1.4; color: var(--text-muted); margin-top: 6px; }
+.dfy__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-bottom: clamp(20px, 4vw, 36px); }
+.dfy__body p { color: var(--text-2); }
 .dfy__list { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .dfy__list li, .inc li, .terms li { padding-left: 28px; position: relative; }
 .dfy__list li::before, .inc li::before, .terms li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 14px; height: 8px; border-left: 3px solid var(--gold); border-bottom: 3px solid var(--gold); transform: rotate(-45deg); }
 .dfy__shot img { width: 100%; max-width: 300px; margin-inline: auto; border-radius: 16px; border: 1px solid #1d2a2b; box-shadow: 0 14px 34px rgba(16, 24, 25, 0.18); }
-@media (min-width: 820px) { .dfy { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 48px; align-items: center; } }
+@media (min-width: 820px) { .dfy__body { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 48px; align-items: center; } }
 
 /* Price */
 .price { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 @media (min-width: 900px) { .price { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; } }
 .price__name { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; line-height: 1.1; }
-.price__fig { font-family: var(--font-display); font-weight: 700; font-size: min(clamp(5rem, 22vw, 9rem), 26vw); line-height: 0.86; margin-top: 6px; }
+.price__fig { font-family: var(--font-display); font-weight: 700; font-size: min(clamp(5rem, 22vw, 9rem), 40vw); line-height: 0.86; margin-top: 6px; }
 .price__fig small { font-size: 0.24em; font-weight: 600; letter-spacing: 0; }
 .price__line { margin-top: 16px; font-size: 1.1rem; font-weight: 600; max-width: 26em; }
 .price__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -297,11 +304,13 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .foot img { width: 128px; height: auto; }
 @media (min-width: 760px) { .foot__in { grid-template-columns: auto 1fr; gap: 40px; align-items: start; } }
 
-/* Phone action bar. With JS it waits until the hero buttons have scrolled away. */
+/* Phone action bar. It needs JS (to stay clear of the hero, price and closing buttons), and it steps aside
+   for keyboard users so it never sits over the item in focus. */
 .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: none; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: rgba(16, 24, 25, 0.97); border-top: 1px solid var(--line); transition: transform 0.25s var(--ease), visibility 0.25s; }
 .bar .btn { flex: 1; min-height: 48px; padding: 10px 12px; }
 .js .bar:not(.is-on) { transform: translateY(110%); visibility: hidden; }
-@media (max-width: 759px) { .bar { display: flex; } :root { --bar-h: 70px; } }
+.js.kbd .bar { transform: translateY(110%); visibility: hidden; }
+@media (max-width: 759px) { .js .bar { display: flex; } .js { --bar-h: 70px; } }
 .bar .btn { overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: reduce) {
