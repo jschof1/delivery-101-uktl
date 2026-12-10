@@ -207,10 +207,10 @@ export const content = {
     },
     rows: [
       { when: "Week one", title: "We build and connect it all", text: "Website, Google profile, quote forms, business number and your app. Our target is 7 days from when your details and access are in, and it goes live once you have approved the preview." },
-      { when: "Every 5 minutes", title: "The app checks for new activity", text: "Turn on notifications and a new enquiry, missed call or customer reply alerts your phone." },
+      { when: "Every 5 minutes", title: "The app checks for new activity", text: "Turn on notifications to get alerts on your phone for new enquiries, missed calls and customer replies." },
       { when: "Every hour", title: "We check your website loads", text: "If it fails twice in a row, our team gets an alert to look into it." },
       { when: "Every week", title: "We look for enquiries going quiet", text: "We check your website form and messages are still bringing enquiries in, and flag any that go quiet or start failing. Where we track your Google Maps position, we scan that too." },
-      { when: "When you message", title: "A person replies", text: "You deal with Jack or Richard, not a ticket desk. We aim to reply within 2 working days and tell you when any website change will go live." },
+      { when: "When you message", title: "We answer", text: "Message us from the app, by text or by email. We aim to reply within 2 working days and tell you when any website change will go live." },
       { when: "Before payment three", title: "We go through your results with you", text: "After your second payment we aim to book a call to go through your real enquiries before payment three." },
     ],
     dfy: {
@@ -285,7 +285,7 @@ export const content = {
           { title: "Customer records", text: "Contact details, messages, quotes, jobs and follow-ups kept together, so you know the customer before you call." },
           { title: "Job pipeline", text: "Track each enquiry from first contact to quoted, booked and done, with the next step clear." },
           { title: "Diary and reminders", text: "Reminders for quotes to chase, jobs coming up and customers to ring." },
-          { title: "Phone alerts", text: "Turn on notifications and new enquiries, customer replies and task reminders come to your phone." },
+          { title: "Phone alerts", text: "Turn on notifications to get alerts on your phone for new enquiries and customer replies, plus task reminders." },
         ],
       },
       {
