@@ -88,6 +88,10 @@ for (const id of Object.keys(c.logos.size)) if (!c.sites.items.some((site) => si
 if (/data-logos/.test(html) && !/class="logos__pause"/.test(html)) fail("The moving logo line needs its pause button");
 for (const q of c.reviews.items) if (!q.quote || !q.name || !q.trade) fail(`A quote is missing its words, name or trade: ${JSON.stringify(q).slice(0, 80)}`);
 if (new Set(c.reviews.items.map((q) => q.quote)).size !== c.reviews.items.length) fail("The same quote appears twice");
+// The quotes scroll sideways on phones, so the list must be a keyboard stop even when the script does not run.
+if (c.reviews.items.length && !/<ul class="quotes"[^>]*tabindex="0"/.test(html)) fail("The quotes list needs tabindex=\"0\" in the HTML");
+// A customer saying they keep the website, or citing the guarantee, reads as our promise without its conditions.
+for (const q of c.reviews.items) if (/keep (my|the|your) (web)?site|money-back|guarantee|no contract/i.test(q.quote)) fail(`A quote talks about the guarantee, contract or keeping the website, which needs the terms beside it: "${q.quote.slice(0, 50)}..."`);
 const today = new Date().toISOString().slice(0, 10);
 if (today > recheckBy) warns.push(`Proof figures were due a re-check by ${recheckBy}. Refresh the numbers in src/content.mjs and move the dates on.`);
 

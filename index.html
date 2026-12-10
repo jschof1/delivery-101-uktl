@@ -229,20 +229,19 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
 /* Google reviews, at the foot of the results band */
 .said { padding-top: clamp(30px, 5vw, 48px); border-top: 1px solid var(--line); }
-.said__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
-.said__head h2 { font-size: clamp(1.9rem, 5.4vw, 2.7rem); flex: 1 1 14rem; margin-right: auto; }
+.said h2 { font-size: clamp(1.9rem, 5.4vw, 2.7rem); }
 .stars { display: inline-flex; gap: 2px; color: var(--yellow); }
 .stars svg { width: 16px; height: 16px; }
 /* Quotes: one sideways row on phones so six of them cost one card of height, a grid on wide screens. */
-.quotes { margin-top: 22px; display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.quotes { margin-top: 22px; display: grid; grid-auto-flow: column; grid-auto-columns: 82vw; grid-auto-columns: min(82vw, 340px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .quotes:focus-visible { outline-offset: -3px; }
 .quote { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 14px; }
 .quote::before { content: "\201C"; font-family: var(--font-display); font-weight: 700; font-size: 3.4rem; line-height: 0.62; height: 0.42em; color: var(--yellow); }
 .quote blockquote { font-size: 1.04rem; line-height: 1.55; }
 .quote__by { margin-top: auto; font-size: 0.92rem; color: var(--muted); }
 .quote__by b { color: var(--paper); display: block; font-size: 1rem; }
-.said__note { margin-top: 12px; }
-@media (min-width: 900px) { .quotes { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin-inline: 0; padding: 0; } .said__note { margin-top: 18px; } }
+.said__rate { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+@media (min-width: 900px) { .quotes { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin-inline: 0; padding: 0; } .said__rate { margin-top: 16px; } }
 
 /* Google review pill, as on uktradeleads.com. The link is 44px tall; the pill inside it is smaller. */
 .gpill { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; border-radius: 22px; }
@@ -253,7 +252,8 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 @media (max-width: 360px) { .gpill__in { gap: 4px 7px; padding-inline: 9px 12px; } .gpill .stars svg { width: 14px; height: 14px; } }
 
 /* One line of client logos. Still and scrollable by default; page.js sets it moving when motion is welcome. */
-.logos { --pause-r: max(4px, calc(var(--gutter) - 12px)); position: relative; background: var(--card); color: var(--text); }
+.logos { --pause-r: 4px; position: relative; background: var(--card); color: var(--text); }
+@supports (right: max(4px, 8px)) { .logos { --pause-r: max(4px, calc(var(--gutter) - 12px)); } }
 .logos :focus-visible { outline-color: var(--ink); }
 .logos__win { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #7d796a transparent; }
 .logos__win:focus-visible { outline-offset: -3px; }
@@ -275,7 +275,10 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .is-moving .logos__set { padding-left: 0; }
 .is-moving .logos__copy { display: flex; }
 .is-moving .logos__track { animation: logos var(--logos-time, 72s) linear infinite; will-change: transform; }
-.is-idle .logos__track, .is-paused .logos__track { animation-play-state: paused; }
+.is-idle .logos__track { animation-play-state: paused; }
+/* Paused with the button: the row stops where it is and scrolls by hand. */
+.is-paused .logos__win { overflow-x: auto; }
+.is-paused .logos__track { animation: none; }
 @keyframes logos { to { transform: translate3d(-50%, 0, 0); } }
 @media (hover: hover) and (pointer: fine) { .logos__win:hover .logos__track { animation-play-state: paused; } }
 
@@ -420,7 +423,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 <section class="logos" aria-label="Businesses we work with" data-logos>
   <div class="logos__win" tabindex="0" role="group" aria-label="12 logos. Scroll sideways to see them all.">
     <div class="logos__track" style="--logos-time: 72s">
-      <ul class="logos__set">
+      <ul class="logos__set" role="list">
         <li><img src="/assets/img/logos/kingsway-paving.webp" width="108" height="43" alt="Kingsway Paving logo" loading="lazy" decoding="async"></li>
         <li><img src="/assets/img/logos/gastech.webp" width="126" height="37" alt="Gastech logo" loading="lazy" decoding="async"></li>
         <li><img src="/assets/img/logos/ba-construction.webp" width="122" height="38" alt="B &amp; A Construction logo" loading="lazy" decoding="async"></li>
@@ -605,19 +608,16 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 <section class="band band--join" id="reviews" aria-labelledby="reviews-h">
   <div class="wrap">
     <div class="said">
-      <div class="said__head">
-        <h2 id="reviews-h">What tradespeople say about us</h2>
-        <a class="gpill" href="https://www.google.com/maps?cid=1074840485644830459" target="_blank" rel="noopener"><span class="gpill__in"><svg class="gpill__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.4 9.4 0 0 1-4.08 6.17v5.13h6.61c3.87-3.56 6.08-8.8 6.08-14.8Z"/><path fill="#34A853" d="M24 44c5.5 0 10.11-1.82 13.48-4.94l-6.61-5.13c-1.83 1.23-4.17 1.97-6.87 1.97-5.31 0-9.82-3.58-11.43-8.4H5.74v5.29A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.57 27.5a12 12 0 0 1 0-7V15.2H5.74a20 20 0 0 0 0 17.59l6.83-5.29Z"/><path fill="#EA4335" d="M24 12.1c3 0 5.69 1.03 7.81 3.05l5.86-5.86C34.1 5.96 29.5 4 24 4A20 20 0 0 0 5.74 15.21l6.83 5.29C14.18 15.68 18.69 12.1 24 12.1Z"/></svg><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span><span>5/5 on Google</span></span><span class="vh"> reviews (opens in a new tab)</span></a>
-      </div>
-      <ul class="quotes" aria-label="What tradespeople say about us">
+      <h2 id="reviews-h">What tradespeople say about us</h2>
+      <ul class="quotes" role="list" tabindex="0" aria-label="What tradespeople say about us">
         <li class="quote"><blockquote><p>I was a bit sceptical at first because I've dealt with marketing companies before. But they've been brilliant. Really helpful, always explaining things and actually getting stuff done.</p></blockquote><p class="quote__by"><b>John</b> Gas Engineer</p></li>
         <li class="quote"><blockquote><p>The missed-call thing is genius. I'm on roofs all day, so obviously I can't answer every call. Now customers automatically get a text asking what work they need doing. Such a simple idea.</p></blockquote><p class="quote__by"><b>Andy</b> Roofer</p></li>
-        <li class="quote"><blockquote><p>I was nervous about signing up because I've been caught in contracts before. The fact there's no contract, a money-back guarantee and I get to keep my website made a massive difference.</p></blockquote><p class="quote__by"><b>Trevor</b> Groundsman</p></li>
+        <li class="quote"><blockquote><p>Honestly, I thought I was just getting a website. They've basically sorted the whole online side of my business. Website, Google, phone number, reviews, even my business cards. Really impressed with the lot.</p></blockquote><p class="quote__by"><b>Gary</b> Electrician</p></li>
         <li class="quote"><blockquote><p>The best bit is probably having everything in one place. Calls, messages, enquiries and customers. Before, I was trying to remember who'd contacted me on WhatsApp, text or email.</p></blockquote><p class="quote__by"><b>Simon</b> Plumber</p></li>
         <li class="quote"><blockquote><p>I was quoted nearly three grand just for a website by another company. These guys built mine with all the extra systems included and no massive upfront fee.</p></blockquote><p class="quote__by"><b>Stuart</b> Carpenter</p></li>
         <li class="quote"><blockquote><p>I didn't even have to touch a computer. They set everything up, showed me how to use the app on my phone and that was pretty much it.</p></blockquote><p class="quote__by"><b>Keith</b> Chimney Sweep</p></li>
       </ul>
-      <p class="note said__note">The Google rating is from 3 reviews, read on 9 December 2026.</p>
+      <p class="said__rate"><a class="gpill" href="https://www.google.com/maps?cid=1074840485644830459" target="_blank" rel="noopener"><span class="gpill__in"><svg class="gpill__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.4 9.4 0 0 1-4.08 6.17v5.13h6.61c3.87-3.56 6.08-8.8 6.08-14.8Z"/><path fill="#34A853" d="M24 44c5.5 0 10.11-1.82 13.48-4.94l-6.61-5.13c-1.83 1.23-4.17 1.97-6.87 1.97-5.31 0-9.82-3.58-11.43-8.4H5.74v5.29A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.57 27.5a12 12 0 0 1 0-7V15.2H5.74a20 20 0 0 0 0 17.59l6.83-5.29Z"/><path fill="#EA4335" d="M24 12.1c3 0 5.69 1.03 7.81 3.05l5.86-5.86C34.1 5.96 29.5 4 24 4A20 20 0 0 0 5.74 15.21l6.83 5.29C14.18 15.68 18.69 12.1 24 12.1Z"/></svg><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span><span>5/5 on Google</span></span><span class="vh"> reviews (opens in a new tab)</span></a><span class="note">from 3 reviews, read on 9 December 2026</span></p>
     </div>
   </div>
 </section>
@@ -812,36 +812,64 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   document.addEventListener("pointerdown", function () { document.documentElement.classList.remove("kbd"); });
 
   // One moving line of client logos. Without this script, or when the visitor asks for less motion,
-  // it stays a still row that scrolls sideways.
+  // it stays a still row that scrolls sideways. The pause button turns it back into that row, where it stopped.
   var strip = document.querySelector("[data-logos]");
   if (strip && "IntersectionObserver" in window && window.matchMedia) {
     var win = strip.querySelector(".logos__win");
+    var track = strip.querySelector(".logos__track");
     var set = strip.querySelector(".logos__set");
     var stop = strip.querySelector(".logos__pause");
+    var winLabel = win.getAttribute("aria-label");
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     var ready = false;
     var asked = false;
     var near = false;
+    var held = false;
+    // How far the row has travelled, read from its transform.
+    var travelled = function () {
+      var m = getComputedStyle(track).transform.match(/matrix(3d)?\(([^)]+)\)/);
+      if (!m) return 0;
+      var n = m[2].split(",");
+      return Math.abs(parseFloat(n[m[1] ? 12 : 4]) || 0);
+    };
     var sync = function () {
-      var move = ready && !calm.matches;
-      if (move && !strip.querySelector(".logos__copy")) {
+      var can = ready && !calm.matches;
+      var move = can && !held;
+      if (can && !strip.querySelector(".logos__copy")) {
         // The loop needs a second copy of the row. It is for looks only, so screen readers skip it.
         var copy = set.cloneNode(true);
         copy.classList.add("logos__copy");
         copy.setAttribute("aria-hidden", "true");
-        set.parentNode.appendChild(copy);
+        copy.removeAttribute("role");
+        track.appendChild(copy);
       }
-      if (move) { win.scrollLeft = 0; win.removeAttribute("tabindex"); } else win.setAttribute("tabindex", "0");
-      strip.classList.toggle("is-moving", move);
+      if (move) {
+        // Nothing to scroll while it moves, so it is not a keyboard stop and makes no promise of scrolling.
+        win.removeAttribute("tabindex");
+        win.removeAttribute("role");
+        win.removeAttribute("aria-label");
+      } else {
+        win.setAttribute("tabindex", "0");
+        win.setAttribute("role", "group");
+        win.setAttribute("aria-label", winLabel);
+      }
+      strip.classList.toggle("is-moving", can);
+      strip.classList.toggle("is-paused", can && held);
       strip.classList.toggle("is-idle", !near || document.hidden);
-      stop.hidden = !move;
+      stop.hidden = !can;
     };
     var load = function () {
       if (asked) return;
       asked = true;
       var imgs = [].slice.call(strip.querySelectorAll("img"));
       var left = imgs.length;
-      var done = function () { left -= 1; if (left <= 0) { ready = true; sync(); } };
+      var done = function () {
+        left -= 1;
+        if (left > 0) return;
+        // If a logo failed to load, stay still so its name can be read in its place.
+        ready = imgs.every(function (im) { return im.naturalWidth > 0; });
+        sync();
+      };
       imgs.forEach(function (im) {
         im.loading = "eager";
         if (im.decode) im.decode().then(done, done);
@@ -850,7 +878,22 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
       });
     };
     stop.addEventListener("click", function () {
-      stop.setAttribute("aria-pressed", String(strip.classList.toggle("is-paused")));
+      var width = set.getBoundingClientRect().width || 1;
+      if (!held) {
+        var at = travelled();
+        held = true;
+        sync();
+        win.scrollLeft = at;
+      } else {
+        // Carry on from wherever the row was scrolled to.
+        var from = win.scrollLeft % width;
+        var time = parseFloat(getComputedStyle(track).getPropertyValue("--logos-time")) || 72;
+        track.style.animationDelay = (-(from / width) * time) + "s";
+        held = false;
+        win.scrollLeft = 0;
+        sync();
+      }
+      stop.setAttribute("aria-pressed", String(held));
     });
     if (calm.addEventListener) calm.addEventListener("change", sync); else if (calm.addListener) calm.addListener(sync);
     document.addEventListener("visibilitychange", sync);
@@ -861,7 +904,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
     }, { rootMargin: "200px 0px" }).observe(strip);
   }
 
-  // The quotes scroll sideways on small screens. Let a keyboard reach that row only while it scrolls.
+  // The quotes scroll sideways on small screens, so the row is a keyboard stop. Drop the stop when it all fits.
   var quotes = document.querySelector(".quotes");
   if (quotes && "ResizeObserver" in window) {
     new ResizeObserver(function () {

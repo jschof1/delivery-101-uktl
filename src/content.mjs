@@ -176,11 +176,13 @@ export const content = {
     h2: "What tradespeople say about us",
     // The pill is the one on uktradeleads.com. It links to our Google profile.
     pill: "5/5 on Google",
-    note: `The Google rating is from 3 reviews, read on ${proofChecked}.`,
+    // Sits beside the pill under the quotes, so the rating never reads as the source of the quotes.
+    count: `from 3 reviews, read on ${proofChecked}`,
     // These quotes are on uktradeleads.com (config/testimonials.json in that repo). Jack supplied them and
     // cleared them for this page on 10 December 2026. Keep the wording, first name and trade exactly as they
     // are there, and only add a quote that is published there. A Google review excerpt or a named client's
-    // words need Jack's clearance for that person first.
+    // words need Jack's clearance for that person first. Leave out any quote about keeping the website or
+    // the guarantee: it would need the handover and refund conditions printed beside it (check.mjs stops it).
     items: [
       {
         quote: "I was a bit sceptical at first because I've dealt with marketing companies before. But they've been brilliant. Really helpful, always explaining things and actually getting stuff done.",
@@ -193,9 +195,9 @@ export const content = {
         trade: "Roofer",
       },
       {
-        quote: "I was nervous about signing up because I've been caught in contracts before. The fact there's no contract, a money-back guarantee and I get to keep my website made a massive difference.",
-        name: "Trevor",
-        trade: "Groundsman",
+        quote: "Honestly, I thought I was just getting a website. They've basically sorted the whole online side of my business. Website, Google, phone number, reviews, even my business cards. Really impressed with the lot.",
+        name: "Gary",
+        trade: "Electrician",
       },
       {
         quote: "The best bit is probably having everything in one place. Calls, messages, enquiries and customers. Before, I was trying to remember who'd contacted me on WhatsApp, text or email.",

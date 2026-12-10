@@ -47,36 +47,64 @@
   document.addEventListener("pointerdown", function () { document.documentElement.classList.remove("kbd"); });
 
   // One moving line of client logos. Without this script, or when the visitor asks for less motion,
-  // it stays a still row that scrolls sideways.
+  // it stays a still row that scrolls sideways. The pause button turns it back into that row, where it stopped.
   var strip = document.querySelector("[data-logos]");
   if (strip && "IntersectionObserver" in window && window.matchMedia) {
     var win = strip.querySelector(".logos__win");
+    var track = strip.querySelector(".logos__track");
     var set = strip.querySelector(".logos__set");
     var stop = strip.querySelector(".logos__pause");
+    var winLabel = win.getAttribute("aria-label");
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     var ready = false;
     var asked = false;
     var near = false;
+    var held = false;
+    // How far the row has travelled, read from its transform.
+    var travelled = function () {
+      var m = getComputedStyle(track).transform.match(/matrix(3d)?\(([^)]+)\)/);
+      if (!m) return 0;
+      var n = m[2].split(",");
+      return Math.abs(parseFloat(n[m[1] ? 12 : 4]) || 0);
+    };
     var sync = function () {
-      var move = ready && !calm.matches;
-      if (move && !strip.querySelector(".logos__copy")) {
+      var can = ready && !calm.matches;
+      var move = can && !held;
+      if (can && !strip.querySelector(".logos__copy")) {
         // The loop needs a second copy of the row. It is for looks only, so screen readers skip it.
         var copy = set.cloneNode(true);
         copy.classList.add("logos__copy");
         copy.setAttribute("aria-hidden", "true");
-        set.parentNode.appendChild(copy);
+        copy.removeAttribute("role");
+        track.appendChild(copy);
       }
-      if (move) { win.scrollLeft = 0; win.removeAttribute("tabindex"); } else win.setAttribute("tabindex", "0");
-      strip.classList.toggle("is-moving", move);
+      if (move) {
+        // Nothing to scroll while it moves, so it is not a keyboard stop and makes no promise of scrolling.
+        win.removeAttribute("tabindex");
+        win.removeAttribute("role");
+        win.removeAttribute("aria-label");
+      } else {
+        win.setAttribute("tabindex", "0");
+        win.setAttribute("role", "group");
+        win.setAttribute("aria-label", winLabel);
+      }
+      strip.classList.toggle("is-moving", can);
+      strip.classList.toggle("is-paused", can && held);
       strip.classList.toggle("is-idle", !near || document.hidden);
-      stop.hidden = !move;
+      stop.hidden = !can;
     };
     var load = function () {
       if (asked) return;
       asked = true;
       var imgs = [].slice.call(strip.querySelectorAll("img"));
       var left = imgs.length;
-      var done = function () { left -= 1; if (left <= 0) { ready = true; sync(); } };
+      var done = function () {
+        left -= 1;
+        if (left > 0) return;
+        // If a logo failed to load, stay still so its name can be read in its place.
+        ready = imgs.every(function (im) { return im.naturalWidth > 0; });
+        sync();
+      };
       imgs.forEach(function (im) {
         im.loading = "eager";
         if (im.decode) im.decode().then(done, done);
@@ -85,7 +113,22 @@
       });
     };
     stop.addEventListener("click", function () {
-      stop.setAttribute("aria-pressed", String(strip.classList.toggle("is-paused")));
+      var width = set.getBoundingClientRect().width || 1;
+      if (!held) {
+        var at = travelled();
+        held = true;
+        sync();
+        win.scrollLeft = at;
+      } else {
+        // Carry on from wherever the row was scrolled to.
+        var from = win.scrollLeft % width;
+        var time = parseFloat(getComputedStyle(track).getPropertyValue("--logos-time")) || 72;
+        track.style.animationDelay = (-(from / width) * time) + "s";
+        held = false;
+        win.scrollLeft = 0;
+        sync();
+      }
+      stop.setAttribute("aria-pressed", String(held));
     });
     if (calm.addEventListener) calm.addEventListener("change", sync); else if (calm.addListener) calm.addListener(sync);
     document.addEventListener("visibilitychange", sync);
@@ -96,7 +139,7 @@
     }, { rootMargin: "200px 0px" }).observe(strip);
   }
 
-  // The quotes scroll sideways on small screens. Let a keyboard reach that row only while it scrolls.
+  // The quotes scroll sideways on small screens, so the row is a keyboard stop. Drop the stop when it all fits.
   var quotes = document.querySelector(".quotes");
   if (quotes && "ResizeObserver" in window) {
     new ResizeObserver(function () {

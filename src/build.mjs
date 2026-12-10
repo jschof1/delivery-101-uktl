@@ -110,7 +110,7 @@ const html = `<!doctype html>
 <section class="logos" aria-label="${esc(c.logos.label)}" data-logos>
   <div class="logos__win" tabindex="0" role="group" aria-label="${c.sites.items.length} logos. Scroll sideways to see them all.">
     <div class="logos__track" style="--logos-time: ${c.sites.items.length * 6}s">
-      <ul class="logos__set">
+      <ul class="logos__set" role="list">
         ${c.sites.items.map(logo).join("\n        ")}
       </ul>
     </div>
@@ -164,14 +164,11 @@ const html = `<!doctype html>
 <section class="band band--join" id="reviews" aria-labelledby="reviews-h">
   <div class="wrap">
     <div class="said">
-      <div class="said__head">
-        <h2 id="reviews-h">${esc(c.reviews.h2)}</h2>
-        ${gpill()}
-      </div>
-      <ul class="quotes" aria-label="${esc(c.reviews.h2)}">
+      <h2 id="reviews-h">${esc(c.reviews.h2)}</h2>
+      <ul class="quotes" role="list" tabindex="0" aria-label="${esc(c.reviews.h2)}">
         ${c.reviews.items.map((q) => `<li class="quote"><blockquote><p>${esc(q.quote)}</p></blockquote><p class="quote__by"><b>${esc(q.name)}</b> ${esc(q.trade)}</p></li>`).join("\n        ")}
       </ul>
-      <p class="note said__note">${esc(c.reviews.note)}</p>
+      <p class="said__rate">${gpill()}<span class="note">${esc(c.reviews.count)}</span></p>
     </div>
   </div>
 </section>

@@ -207,20 +207,19 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
 /* Google reviews, at the foot of the results band */
 .said { padding-top: clamp(30px, 5vw, 48px); border-top: 1px solid var(--line); }
-.said__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
-.said__head h2 { font-size: clamp(1.9rem, 5.4vw, 2.7rem); flex: 1 1 14rem; margin-right: auto; }
+.said h2 { font-size: clamp(1.9rem, 5.4vw, 2.7rem); }
 .stars { display: inline-flex; gap: 2px; color: var(--yellow); }
 .stars svg { width: 16px; height: 16px; }
 /* Quotes: one sideways row on phones so six of them cost one card of height, a grid on wide screens. */
-.quotes { margin-top: 22px; display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.quotes { margin-top: 22px; display: grid; grid-auto-flow: column; grid-auto-columns: 82vw; grid-auto-columns: min(82vw, 340px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .quotes:focus-visible { outline-offset: -3px; }
 .quote { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 14px; }
 .quote::before { content: "\201C"; font-family: var(--font-display); font-weight: 700; font-size: 3.4rem; line-height: 0.62; height: 0.42em; color: var(--yellow); }
 .quote blockquote { font-size: 1.04rem; line-height: 1.55; }
 .quote__by { margin-top: auto; font-size: 0.92rem; color: var(--muted); }
 .quote__by b { color: var(--paper); display: block; font-size: 1rem; }
-.said__note { margin-top: 12px; }
-@media (min-width: 900px) { .quotes { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin-inline: 0; padding: 0; } .said__note { margin-top: 18px; } }
+.said__rate { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+@media (min-width: 900px) { .quotes { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin-inline: 0; padding: 0; } .said__rate { margin-top: 16px; } }
 
 /* Google review pill, as on uktradeleads.com. The link is 44px tall; the pill inside it is smaller. */
 .gpill { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; border-radius: 22px; }
@@ -231,7 +230,8 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 @media (max-width: 360px) { .gpill__in { gap: 4px 7px; padding-inline: 9px 12px; } .gpill .stars svg { width: 14px; height: 14px; } }
 
 /* One line of client logos. Still and scrollable by default; page.js sets it moving when motion is welcome. */
-.logos { --pause-r: max(4px, calc(var(--gutter) - 12px)); position: relative; background: var(--card); color: var(--text); }
+.logos { --pause-r: 4px; position: relative; background: var(--card); color: var(--text); }
+@supports (right: max(4px, 8px)) { .logos { --pause-r: max(4px, calc(var(--gutter) - 12px)); } }
 .logos :focus-visible { outline-color: var(--ink); }
 .logos__win { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #7d796a transparent; }
 .logos__win:focus-visible { outline-offset: -3px; }
@@ -253,7 +253,10 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .is-moving .logos__set { padding-left: 0; }
 .is-moving .logos__copy { display: flex; }
 .is-moving .logos__track { animation: logos var(--logos-time, 72s) linear infinite; will-change: transform; }
-.is-idle .logos__track, .is-paused .logos__track { animation-play-state: paused; }
+.is-idle .logos__track { animation-play-state: paused; }
+/* Paused with the button: the row stops where it is and scrolls by hand. */
+.is-paused .logos__win { overflow-x: auto; }
+.is-paused .logos__track { animation: none; }
 @keyframes logos { to { transform: translate3d(-50%, 0, 0); } }
 @media (hover: hover) and (pointer: fine) { .logos__win:hover .logos__track { animation-play-state: paused; } }
 
