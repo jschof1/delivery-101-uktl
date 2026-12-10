@@ -228,21 +228,56 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .details__body > * + * { margin-top: 12px; }
 
 /* Google reviews, at the foot of the results band */
-.said { margin-top: clamp(36px, 6vw, 56px); padding-top: clamp(26px, 4vw, 38px); border-top: 1px solid var(--line); }
-.said__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; }
-.said .quotes { margin-top: 18px; }
-.said__head h3 { font-size: clamp(1.6rem, 4.4vw, 2.1rem); flex: 1 1 14rem; margin-right: auto; }
-.said__score { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--soft); }
-.said__score b { color: var(--paper); }
-.said .link { text-decoration-color: var(--yellow); }
+.said { padding-top: clamp(30px, 5vw, 48px); border-top: 1px solid var(--line); }
+.said__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+.said__head h2 { font-size: clamp(1.9rem, 5.4vw, 2.7rem); flex: 1 1 14rem; margin-right: auto; }
 .stars { display: inline-flex; gap: 2px; color: var(--yellow); }
-.stars svg { width: 20px; height: 20px; }
-.quotes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-.quote { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.stars svg { width: 16px; height: 16px; }
+/* Quotes: one sideways row on phones so six of them cost one card of height, a grid on wide screens. */
+.quotes { margin-top: 22px; display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.quotes:focus-visible { outline-offset: -3px; }
+.quote { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 14px; }
+.quote::before { content: "\201C"; font-family: var(--font-display); font-weight: 700; font-size: 3.4rem; line-height: 0.62; height: 0.42em; color: var(--yellow); }
 .quote blockquote { font-size: 1.04rem; line-height: 1.55; }
 .quote__by { margin-top: auto; font-size: 0.92rem; color: var(--muted); }
-.quote__by b { color: var(--paper); display: block; }
-.said__note { margin-top: 14px; }
+.quote__by b { color: var(--paper); display: block; font-size: 1rem; }
+.said__note { margin-top: 12px; }
+@media (min-width: 900px) { .quotes { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin-inline: 0; padding: 0; } .said__note { margin-top: 18px; } }
+
+/* Google review pill, as on uktradeleads.com. The link is 44px tall; the pill inside it is smaller. */
+.gpill { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; border-radius: 22px; }
+.gpill__in { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; padding: 5px 14px 5px 10px; border: 1px solid var(--line-strong); border-radius: 22px; background: rgba(255, 255, 255, 0.05); font-size: 0.875rem; font-weight: 700; line-height: 20px; }
+.gpill:hover .gpill__in { border-color: var(--yellow); background: rgba(255, 255, 255, 0.1); }
+.gpill__g { flex: none; width: 20px; height: 20px; }
+.hero__pill { margin: -6px 0 6px; }
+@media (max-width: 360px) { .gpill__in { gap: 4px 7px; padding-inline: 9px 12px; } .gpill .stars svg { width: 14px; height: 14px; } }
+
+/* One line of client logos. Still and scrollable by default; page.js sets it moving when motion is welcome. */
+.logos { --pause-r: max(4px, calc(var(--gutter) - 12px)); position: relative; background: var(--card); color: var(--text); }
+.logos :focus-visible { outline-color: var(--ink); }
+.logos__win { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #7d796a transparent; }
+.logos__win:focus-visible { outline-offset: -3px; }
+.logos__track { display: flex; width: max-content; }
+.logos__set { display: flex; align-items: center; gap: clamp(32px, 5vw, 52px); padding: 14px clamp(32px, 5vw, 52px) 14px var(--gutter); }
+.logos__set > li { flex: none; display: flex; align-items: center; height: 44px; }
+.logos__set img { max-width: none; mix-blend-mode: multiply; }
+.logos__mark { gap: 8px; font-size: 0.8rem; font-weight: 700; line-height: 1.15; }
+.logos__mark span { max-width: 7.4em; }
+.logos__copy { display: none; }
+.logos__pause { position: absolute; right: var(--pause-r); top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-2); display: grid; place-items: center; cursor: pointer; font: inherit; }
+.logos__pause[hidden] { display: none; }
+.logos__pause::before { content: ""; position: absolute; inset: 6px; border: 1.5px solid #7d796a; border-radius: 50%; background: var(--card); }
+.logos__pause:hover::before { border-color: var(--ink); }
+.logos__pause svg { position: relative; width: 16px; height: 16px; }
+.logos__pause .i-play, .is-paused .logos__pause .i-pause { display: none; }
+.is-paused .logos__pause .i-play { display: block; }
+.is-moving .logos__win { --fade: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - var(--pause-r) - 104px), transparent calc(100% - var(--pause-r) - 54px)); overflow: hidden; -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.is-moving .logos__set { padding-left: 0; }
+.is-moving .logos__copy { display: flex; }
+.is-moving .logos__track { animation: logos var(--logos-time, 72s) linear infinite; will-change: transform; }
+.is-idle .logos__track, .is-paused .logos__track { animation-play-state: paused; }
+@keyframes logos { to { transform: translate3d(-50%, 0, 0); } }
+@media (hover: hover) and (pointer: fine) { .logos__win:hover .logos__track { animation-play-state: paused; } }
 
 /* App screens */
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(66vw, 250px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 18px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
@@ -338,8 +373,9 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn, .bar, .site .browser, summary::after { transition: none; }
+  .is-moving .logos__track { animation: none; }
 }
-@media print { .bar, .jump, .skip { display: none; } body { background: #fff; color: #000; } }
+@media print { .bar, .jump, .skip, .logos__pause { display: none; } body { background: #fff; color: #000; } }
 </style>
 </head>
 <body>
@@ -356,6 +392,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero__in">
     <div class="hero__head">
+      <a class="gpill hero__pill" href="https://www.google.com/maps?cid=1074840485644830459" target="_blank" rel="noopener"><span class="gpill__in"><svg class="gpill__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.4 9.4 0 0 1-4.08 6.17v5.13h6.61c3.87-3.56 6.08-8.8 6.08-14.8Z"/><path fill="#34A853" d="M24 44c5.5 0 10.11-1.82 13.48-4.94l-6.61-5.13c-1.83 1.23-4.17 1.97-6.87 1.97-5.31 0-9.82-3.58-11.43-8.4H5.74v5.29A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.57 27.5a12 12 0 0 1 0-7V15.2H5.74a20 20 0 0 0 0 17.59l6.83-5.29Z"/><path fill="#EA4335" d="M24 12.1c3 0 5.69 1.03 7.81 3.05l5.86-5.86C34.1 5.96 29.5 4 24 4A20 20 0 0 0 5.74 15.21l6.83 5.29C14.18 15.68 18.69 12.1 24 12.1Z"/></svg><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span><span>5/5 on Google</span></span><span class="vh"> reviews (opens in a new tab)</span></a>
       <h1 id="hero-h">Your trade website and phone app. <span class="y">Built for you. Checked every week.</span></h1>
       <p class="hero__sub">We build your website, set up your Google profile, text back missed calls and put your website enquiries, calls and texts in one app on your phone.</p>
       <p class="hero__price"><strong>£197 a month.</strong> No setup fee. No minimum term.</p>
@@ -380,6 +417,28 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   </div>
 </section>
 
+<section class="logos" aria-label="Businesses we work with" data-logos>
+  <div class="logos__win" tabindex="0" role="group" aria-label="12 logos. Scroll sideways to see them all.">
+    <div class="logos__track" style="--logos-time: 72s">
+      <ul class="logos__set">
+        <li><img src="/assets/img/logos/kingsway-paving.webp" width="108" height="43" alt="Kingsway Paving logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/gastech.webp" width="126" height="37" alt="Gastech logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/ba-construction.webp" width="122" height="38" alt="B &amp; A Construction logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/all-aspects-roofing.webp" width="156" height="29" alt="All Aspects Roofing logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/total-wraps.webp" width="155" height="30" alt="Total Wraps logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/rs-concept-build.webp" width="90" height="44" alt="RS Concept Build logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/ar-roofing.webp" width="78" height="44" alt="A.R Roofing logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/kar-klinik.webp" width="105" height="44" alt="Kar Klinik logo" loading="lazy" decoding="async"></li>
+        <li class="logos__mark"><img src="/assets/img/logos/mucina-external-works.webp" width="64" height="44" alt="Mucina External Works logo" loading="lazy" decoding="async"><span aria-hidden="true">Mucina External Works</span></li>
+        <li><img src="/assets/img/logos/ultimate-painters.webp" width="68" height="44" alt="Ultimate Painters and Renovations logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/neatify.webp" width="97" height="44" alt="Neatify logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/all-aspects-home.webp" width="168" height="24" alt="All Aspects Home Improvements logo" loading="lazy" decoding="async"></li>
+      </ul>
+    </div>
+  </div>
+  <button type="button" class="logos__pause" aria-pressed="false" aria-label="Pause the moving logos" hidden><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z"/></svg></button>
+</section>
+
 <section class="strip" aria-label="UK Trade Leads in numbers">
   <div class="wrap">
     <ul class="strip__in">
@@ -394,7 +453,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
 <nav class="jump" aria-label="On this page">
   <div class="wrap jump__in">
-    <a href="#websites">Websites</a><a href="#results">Results</a><a href="#app">The app</a><a href="#after">After launch</a><a href="#price">Price</a><a href="#included">What's included</a><a href="#answers">Questions</a>
+    <a href="#websites">Websites</a><a href="#results">Results</a><a href="#reviews">Reviews</a><a href="#app">The app</a><a href="#after">After launch</a><a href="#price">Price</a><a href="#included">What's included</a><a href="#answers">Questions</a>
   </div>
 </nav>
 
@@ -540,12 +599,25 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
       <details><summary>How we count these</summary><div class="details__body"><p>The figures come from Google Search Console, website analytics, Google Maps scans and our enquiry records.</p><p><strong>Confirmed enquiries</strong> are forms, calls, messages and logged leads matched to a real contact, counted once per contact for each business, from 9 November to 9 December.</p><p><strong>Search clicks</strong> come from Google Search Console and compare 9 November to 6 December with the 28 days before.</p><p><strong>Phone taps and forms</strong> come from the website's own analytics, 11 November to 8 December. A tap on the phone number is not the same as a completed call.</p><p><strong>Maps positions</strong> come from a scan of 49 points spread across the client's area on 3 December.</p><p><strong>Review counts</strong> are the net change on the same Google profiles between 10 November and 7 December.</p><p><strong>Websites live today</strong> counts every site we have built that still loads on its own domain, for current and past clients. Trades and regions are counted across those sites.</p></div></details>
     </div>
     <p class="note band__foot">Checked on 9 December 2026. Results vary by trade, area, reviews and how fast you reply. We do not promise a set number of jobs or a Google ranking.</p>
-    <div class="said" id="reviews">
+  </div>
+</section>
+
+<section class="band band--join" id="reviews" aria-labelledby="reviews-h">
+  <div class="wrap">
+    <div class="said">
       <div class="said__head">
-        
-        <p class="said__score"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span><span><b>5.0</b> on Google, from 3 reviews</span></p>
-        <a class="link" href="https://www.google.com/maps?cid=1074840485644830459" target="_blank" rel="noopener">Read them on Google<span class="vh"> (opens in a new tab)</span></a>
+        <h2 id="reviews-h">What tradespeople say about us</h2>
+        <a class="gpill" href="https://www.google.com/maps?cid=1074840485644830459" target="_blank" rel="noopener"><span class="gpill__in"><svg class="gpill__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.4 9.4 0 0 1-4.08 6.17v5.13h6.61c3.87-3.56 6.08-8.8 6.08-14.8Z"/><path fill="#34A853" d="M24 44c5.5 0 10.11-1.82 13.48-4.94l-6.61-5.13c-1.83 1.23-4.17 1.97-6.87 1.97-5.31 0-9.82-3.58-11.43-8.4H5.74v5.29A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.57 27.5a12 12 0 0 1 0-7V15.2H5.74a20 20 0 0 0 0 17.59l6.83-5.29Z"/><path fill="#EA4335" d="M24 12.1c3 0 5.69 1.03 7.81 3.05l5.86-5.86C34.1 5.96 29.5 4 24 4A20 20 0 0 0 5.74 15.21l6.83 5.29C14.18 15.68 18.69 12.1 24 12.1Z"/></svg><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span><span>5/5 on Google</span></span><span class="vh"> reviews (opens in a new tab)</span></a>
       </div>
+      <ul class="quotes" aria-label="What tradespeople say about us">
+        <li class="quote"><blockquote><p>I was a bit sceptical at first because I've dealt with marketing companies before. But they've been brilliant. Really helpful, always explaining things and actually getting stuff done.</p></blockquote><p class="quote__by"><b>John</b> Gas Engineer</p></li>
+        <li class="quote"><blockquote><p>The missed-call thing is genius. I'm on roofs all day, so obviously I can't answer every call. Now customers automatically get a text asking what work they need doing. Such a simple idea.</p></blockquote><p class="quote__by"><b>Andy</b> Roofer</p></li>
+        <li class="quote"><blockquote><p>I was nervous about signing up because I've been caught in contracts before. The fact there's no contract, a money-back guarantee and I get to keep my website made a massive difference.</p></blockquote><p class="quote__by"><b>Trevor</b> Groundsman</p></li>
+        <li class="quote"><blockquote><p>The best bit is probably having everything in one place. Calls, messages, enquiries and customers. Before, I was trying to remember who'd contacted me on WhatsApp, text or email.</p></blockquote><p class="quote__by"><b>Simon</b> Plumber</p></li>
+        <li class="quote"><blockquote><p>I was quoted nearly three grand just for a website by another company. These guys built mine with all the extra systems included and no massive upfront fee.</p></blockquote><p class="quote__by"><b>Stuart</b> Carpenter</p></li>
+        <li class="quote"><blockquote><p>I didn't even have to touch a computer. They set everything up, showed me how to use the app on my phone and that was pretty much it.</p></blockquote><p class="quote__by"><b>Keith</b> Chimney Sweep</p></li>
+      </ul>
+      <p class="note said__note">The Google rating is from 3 reviews, read on 9 December 2026.</p>
     </div>
   </div>
 </section>
@@ -738,6 +810,64 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   // Tabbing with a keyboard hides the phone action bar (it would cover the item in focus). Touch brings it back.
   document.addEventListener("keydown", function (e) { if (e.key === "Tab") document.documentElement.classList.add("kbd"); });
   document.addEventListener("pointerdown", function () { document.documentElement.classList.remove("kbd"); });
+
+  // One moving line of client logos. Without this script, or when the visitor asks for less motion,
+  // it stays a still row that scrolls sideways.
+  var strip = document.querySelector("[data-logos]");
+  if (strip && "IntersectionObserver" in window && window.matchMedia) {
+    var win = strip.querySelector(".logos__win");
+    var set = strip.querySelector(".logos__set");
+    var stop = strip.querySelector(".logos__pause");
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var ready = false;
+    var asked = false;
+    var near = false;
+    var sync = function () {
+      var move = ready && !calm.matches;
+      if (move && !strip.querySelector(".logos__copy")) {
+        // The loop needs a second copy of the row. It is for looks only, so screen readers skip it.
+        var copy = set.cloneNode(true);
+        copy.classList.add("logos__copy");
+        copy.setAttribute("aria-hidden", "true");
+        set.parentNode.appendChild(copy);
+      }
+      if (move) { win.scrollLeft = 0; win.removeAttribute("tabindex"); } else win.setAttribute("tabindex", "0");
+      strip.classList.toggle("is-moving", move);
+      strip.classList.toggle("is-idle", !near || document.hidden);
+      stop.hidden = !move;
+    };
+    var load = function () {
+      if (asked) return;
+      asked = true;
+      var imgs = [].slice.call(strip.querySelectorAll("img"));
+      var left = imgs.length;
+      var done = function () { left -= 1; if (left <= 0) { ready = true; sync(); } };
+      imgs.forEach(function (im) {
+        im.loading = "eager";
+        if (im.decode) im.decode().then(done, done);
+        else if (im.complete) done();
+        else { im.addEventListener("load", done); im.addEventListener("error", done); }
+      });
+    };
+    stop.addEventListener("click", function () {
+      stop.setAttribute("aria-pressed", String(strip.classList.toggle("is-paused")));
+    });
+    if (calm.addEventListener) calm.addEventListener("change", sync); else if (calm.addListener) calm.addListener(sync);
+    document.addEventListener("visibilitychange", sync);
+    new IntersectionObserver(function (entries) {
+      near = entries[0].isIntersecting;
+      if (near) load();
+      sync();
+    }, { rootMargin: "200px 0px" }).observe(strip);
+  }
+
+  // The quotes scroll sideways on small screens. Let a keyboard reach that row only while it scrolls.
+  var quotes = document.querySelector(".quotes");
+  if (quotes && "ResizeObserver" in window) {
+    new ResizeObserver(function () {
+      if (quotes.scrollWidth > quotes.clientWidth + 1) quotes.setAttribute("tabindex", "0"); else quotes.removeAttribute("tabindex");
+    }).observe(quotes);
+  }
 
   // Live count from the public Service Leads Radar status. The built figure stays if this fails.
   var live = document.querySelector("[data-live='radar']");

@@ -72,6 +72,7 @@ export const content = {
   jump: [
     { id: "websites", label: "Websites" },
     { id: "results", label: "Results" },
+    { id: "reviews", label: "Reviews" },
     { id: "app", label: "The app" },
     { id: "after", label: "After launch" },
     { id: "price", label: "Price" },
@@ -148,13 +149,70 @@ export const content = {
   // Our own Google profile: the rating and a link, so a lead can read the reviews at the source.
   // Add an excerpt to `items` ({ quote, name: first name }) only when Jack has cleared that review for the page.
   // Never quote a reviewer whose business is behind one of the anonymous result cards.
+  // One moving line of logos under the hero: the same current clients as the gallery, in the same order.
+  // Sizes are the display width and height in CSS pixels; the files in assets/img/logos are twice that.
+  // `mark` means the file is a symbol with no name in it, so the name is printed beside it.
+  logos: {
+    label: "Businesses we work with",
+    pause: "Pause the moving logos",
+    size: {
+      "kingsway-paving": [108, 43],
+      gastech: [126, 37],
+      "ba-construction": [122, 38],
+      "all-aspects-roofing": [156, 29],
+      "total-wraps": [155, 30],
+      "rs-concept-build": [90, 44],
+      "ar-roofing": [78, 44],
+      "kar-klinik": [105, 44],
+      "mucina-external-works": [64, 44],
+      "ultimate-painters": [68, 44],
+      neatify: [97, 44],
+      "all-aspects-home": [168, 24],
+    },
+    mark: ["mucina-external-works"],
+  },
+
   reviews: {
-    h2: "What clients say on Google",
-    rating: "5.0",
-    count: "on Google, from 3 reviews",
-    link: "Read them on Google",
-    note: `Excerpts from reviews on our Google profile, read on ${proofChecked}.`,
-    items: [],
+    h2: "What tradespeople say about us",
+    // The pill is the one on uktradeleads.com. It links to our Google profile.
+    pill: "5/5 on Google",
+    note: `The Google rating is from 3 reviews, read on ${proofChecked}.`,
+    // These quotes are on uktradeleads.com (config/testimonials.json in that repo). Jack supplied them and
+    // cleared them for this page on 10 December 2026. Keep the wording, first name and trade exactly as they
+    // are there, and only add a quote that is published there. A Google review excerpt or a named client's
+    // words need Jack's clearance for that person first.
+    items: [
+      {
+        quote: "I was a bit sceptical at first because I've dealt with marketing companies before. But they've been brilliant. Really helpful, always explaining things and actually getting stuff done.",
+        name: "John",
+        trade: "Gas Engineer",
+      },
+      {
+        quote: "The missed-call thing is genius. I'm on roofs all day, so obviously I can't answer every call. Now customers automatically get a text asking what work they need doing. Such a simple idea.",
+        name: "Andy",
+        trade: "Roofer",
+      },
+      {
+        quote: "I was nervous about signing up because I've been caught in contracts before. The fact there's no contract, a money-back guarantee and I get to keep my website made a massive difference.",
+        name: "Trevor",
+        trade: "Groundsman",
+      },
+      {
+        quote: "The best bit is probably having everything in one place. Calls, messages, enquiries and customers. Before, I was trying to remember who'd contacted me on WhatsApp, text or email.",
+        name: "Simon",
+        trade: "Plumber",
+      },
+      {
+        quote: "I was quoted nearly three grand just for a website by another company. These guys built mine with all the extra systems included and no massive upfront fee.",
+        name: "Stuart",
+        trade: "Carpenter",
+      },
+      {
+        quote: "I didn't even have to touch a computer. They set everything up, showed me how to use the app on my phone and that was pretty much it.",
+        name: "Keith",
+        trade: "Chimney Sweep",
+      },
+    ],
   },
 
   app: {

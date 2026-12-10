@@ -21,7 +21,16 @@ const icon = {
   out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
   star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>',
 };
-const stars = `<span class="stars" role="img" aria-label="5 out of 5 stars">${icon.star.repeat(5)}</span>`;
+icon.google = '<svg class="gpill__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.4 9.4 0 0 1-4.08 6.17v5.13h6.61c3.87-3.56 6.08-8.8 6.08-14.8Z"/><path fill="#34A853" d="M24 44c5.5 0 10.11-1.82 13.48-4.94l-6.61-5.13c-1.83 1.23-4.17 1.97-6.87 1.97-5.31 0-9.82-3.58-11.43-8.4H5.74v5.29A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.57 27.5a12 12 0 0 1 0-7V15.2H5.74a20 20 0 0 0 0 17.59l6.83-5.29Z"/><path fill="#EA4335" d="M24 12.1c3 0 5.69 1.03 7.81 3.05l5.86-5.86C34.1 5.96 29.5 4 24 4A20 20 0 0 0 5.74 15.21l6.83 5.29C14.18 15.68 18.69 12.1 24 12.1Z"/></svg>';
+icon.pause = '<svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+icon.play = '<svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z"/></svg>';
+// The Google review pill from uktradeleads.com. The link text is the visible label, so voice control can find it.
+const gpill = (cls = "") => `<a class="gpill${cls ? " " + cls : ""}" href="${c.contact.googleProfile}" target="_blank" rel="noopener"><span class="gpill__in">${icon.google}<span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span><span>${esc(c.reviews.pill)}</span></span><span class="vh"> reviews (opens in a new tab)</span></a>`;
+const logo = (s) => {
+  const [w, h] = c.logos.size[s.id];
+  const mark = c.logos.mark.includes(s.id);
+  return `<li${mark ? ' class="logos__mark"' : ""}><img src="/assets/img/logos/${s.id}.webp" width="${w}" height="${h}" alt="${esc(s.name)} logo" loading="lazy" decoding="async">${mark ? `<span aria-hidden="true">${esc(s.name)}</span>` : ""}</li>`;
+};
 
 const browser = (url, img, alt, { eager = false, sizes = "(min-width: 700px) 340px, 80vw" } = {}) => `
 <div class="browser">
@@ -82,6 +91,7 @@ const html = `<!doctype html>
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero__in">
     <div class="hero__head">
+      ${gpill("hero__pill")}
       <h1 id="hero-h">${esc(c.hero.h1a)} <span class="y">${esc(c.hero.h1b)}</span></h1>
       <p class="hero__sub">${rich(c.hero.sub)}</p>
       <p class="hero__price">${rich(c.hero.price)}</p>
@@ -95,6 +105,17 @@ const html = `<!doctype html>
       <ul class="ticks">${c.hero.ticks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
     </div>
   </div>
+</section>
+
+<section class="logos" aria-label="${esc(c.logos.label)}" data-logos>
+  <div class="logos__win" tabindex="0" role="group" aria-label="${c.sites.items.length} logos. Scroll sideways to see them all.">
+    <div class="logos__track" style="--logos-time: ${c.sites.items.length * 6}s">
+      <ul class="logos__set">
+        ${c.sites.items.map(logo).join("\n        ")}
+      </ul>
+    </div>
+  </div>
+  <button type="button" class="logos__pause" aria-pressed="false" aria-label="${esc(c.logos.pause)}" hidden>${icon.pause}${icon.play}</button>
 </section>
 
 <section class="strip" aria-label="${esc(c.strip.label)}">
@@ -137,16 +158,20 @@ const html = `<!doctype html>
       <details><summary>${esc(c.results.method.q)}</summary><div class="details__body">${c.results.method.a.map((p) => `<p>${rich(p)}</p>`).join("")}</div></details>
     </div>
     <p class="note band__foot">${rich(c.results.note)}</p>
-    <div class="said" id="reviews">
+  </div>
+</section>
+
+<section class="band band--join" id="reviews" aria-labelledby="reviews-h">
+  <div class="wrap">
+    <div class="said">
       <div class="said__head">
-        ${c.reviews.items.length ? `<h3>${esc(c.reviews.h2)}</h3>` : ""}
-        <p class="said__score">${stars}<span><b>${esc(c.reviews.rating)}</b> ${esc(c.reviews.count)}</span></p>
-        <a class="link" href="${c.contact.googleProfile}" target="_blank" rel="noopener">${esc(c.reviews.link)}<span class="vh"> (opens in a new tab)</span></a>
-      </div>${c.reviews.items.length ? `
-      <ul class="quotes">
-        ${c.reviews.items.map((q) => `<li class="quote"><blockquote><p>${esc(q.quote)}</p></blockquote><p class="quote__by"><b>${esc(q.name)}</b> Google review</p></li>`).join("\n        ")}
+        <h2 id="reviews-h">${esc(c.reviews.h2)}</h2>
+        ${gpill()}
+      </div>
+      <ul class="quotes" aria-label="${esc(c.reviews.h2)}">
+        ${c.reviews.items.map((q) => `<li class="quote"><blockquote><p>${esc(q.quote)}</p></blockquote><p class="quote__by"><b>${esc(q.name)}</b> ${esc(q.trade)}</p></li>`).join("\n        ")}
       </ul>
-      <p class="note said__note">${esc(c.reviews.note)}</p>` : ""}
+      <p class="note said__note">${esc(c.reviews.note)}</p>
     </div>
   </div>
 </section>
@@ -264,4 +289,4 @@ const html = `<!doctype html>
 `;
 
 writeFileSync(join(root, "index.html"), html);
-console.log(`Built index.html (${(html.length / 1024).toFixed(1)} KB), ${c.sites.items.length} sites, ${c.results.items.length} results, ${c.reviews.items.length} reviews.`);
+console.log(`Built index.html (${(html.length / 1024).toFixed(1)} KB), ${c.sites.items.length} sites, ${c.results.items.length} results, ${c.reviews.items.length} quotes, ${Object.keys(c.logos.size).length} logos.`);

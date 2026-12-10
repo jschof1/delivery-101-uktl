@@ -76,6 +76,18 @@ if (!/<meta name="robots" content="noindex, nofollow">/.test(html)) fail("The pa
 const overlap = c.results.items.filter((r) => c.sites.items.some((s) => `${s.trade} ${s.name}`.toLowerCase().includes(r.trade.toLowerCase())));
 if (overlap.length && !c.results.intro.includes(c.results.separate)) fail(`Result cards (${overlap.map((r) => r.trade).join(", ")}) share a trade with a gallery site, so the results intro must say "${c.results.separate}"`);
 if (new Set(c.sites.items.map((s) => s.url)).size !== c.sites.items.length) fail("Duplicate site in the gallery");
+
+// 6. Logo line and quotes.
+// The logos are the gallery's businesses and nothing else, so the gallery rules cover them too.
+for (const site of c.sites.items) {
+  if (!c.logos.size[site.id]) fail(`Gallery site "${site.id}" has no logo size in content.logos`);
+  if (!existsSync(join(root, "assets/img/logos", `${site.id}.webp`))) fail(`Missing logo file for "${site.id}"`);
+}
+for (const id of Object.keys(c.logos.size)) if (!c.sites.items.some((site) => site.id === id)) fail(`Logo "${id}" is not a gallery site`);
+// Anything that moves by itself for more than five seconds needs a way to stop it.
+if (/data-logos/.test(html) && !/class="logos__pause"/.test(html)) fail("The moving logo line needs its pause button");
+for (const q of c.reviews.items) if (!q.quote || !q.name || !q.trade) fail(`A quote is missing its words, name or trade: ${JSON.stringify(q).slice(0, 80)}`);
+if (new Set(c.reviews.items.map((q) => q.quote)).size !== c.reviews.items.length) fail("The same quote appears twice");
 const today = new Date().toISOString().slice(0, 10);
 if (today > recheckBy) warns.push(`Proof figures were due a re-check by ${recheckBy}. Refresh the numbers in src/content.mjs and move the dates on.`);
 
@@ -85,4 +97,4 @@ if (fails.length) {
   console.error(`\n${fails.length} check(s) failed.`);
   process.exit(1);
 }
-console.log(`All checks passed (${(html.length / 1024).toFixed(1)} KB page, ${c.sites.items.length} gallery sites, ${c.results.items.length} result cards).`);
+console.log(`All checks passed (${(html.length / 1024).toFixed(1)} KB page, ${c.sites.items.length} gallery sites, ${c.results.items.length} result cards, ${c.reviews.items.length} quotes).`);

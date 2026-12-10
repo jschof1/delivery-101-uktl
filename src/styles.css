@@ -206,21 +206,56 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .details__body > * + * { margin-top: 12px; }
 
 /* Google reviews, at the foot of the results band */
-.said { margin-top: clamp(36px, 6vw, 56px); padding-top: clamp(26px, 4vw, 38px); border-top: 1px solid var(--line); }
-.said__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; }
-.said .quotes { margin-top: 18px; }
-.said__head h3 { font-size: clamp(1.6rem, 4.4vw, 2.1rem); flex: 1 1 14rem; margin-right: auto; }
-.said__score { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--soft); }
-.said__score b { color: var(--paper); }
-.said .link { text-decoration-color: var(--yellow); }
+.said { padding-top: clamp(30px, 5vw, 48px); border-top: 1px solid var(--line); }
+.said__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+.said__head h2 { font-size: clamp(1.9rem, 5.4vw, 2.7rem); flex: 1 1 14rem; margin-right: auto; }
 .stars { display: inline-flex; gap: 2px; color: var(--yellow); }
-.stars svg { width: 20px; height: 20px; }
-.quotes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-.quote { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.stars svg { width: 16px; height: 16px; }
+/* Quotes: one sideways row on phones so six of them cost one card of height, a grid on wide screens. */
+.quotes { margin-top: 22px; display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.quotes:focus-visible { outline-offset: -3px; }
+.quote { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 14px; }
+.quote::before { content: "\201C"; font-family: var(--font-display); font-weight: 700; font-size: 3.4rem; line-height: 0.62; height: 0.42em; color: var(--yellow); }
 .quote blockquote { font-size: 1.04rem; line-height: 1.55; }
 .quote__by { margin-top: auto; font-size: 0.92rem; color: var(--muted); }
-.quote__by b { color: var(--paper); display: block; }
-.said__note { margin-top: 14px; }
+.quote__by b { color: var(--paper); display: block; font-size: 1rem; }
+.said__note { margin-top: 12px; }
+@media (min-width: 900px) { .quotes { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin-inline: 0; padding: 0; } .said__note { margin-top: 18px; } }
+
+/* Google review pill, as on uktradeleads.com. The link is 44px tall; the pill inside it is smaller. */
+.gpill { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); text-decoration: none; border-radius: 22px; }
+.gpill__in { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; padding: 5px 14px 5px 10px; border: 1px solid var(--line-strong); border-radius: 22px; background: rgba(255, 255, 255, 0.05); font-size: 0.875rem; font-weight: 700; line-height: 20px; }
+.gpill:hover .gpill__in { border-color: var(--yellow); background: rgba(255, 255, 255, 0.1); }
+.gpill__g { flex: none; width: 20px; height: 20px; }
+.hero__pill { margin: -6px 0 6px; }
+@media (max-width: 360px) { .gpill__in { gap: 4px 7px; padding-inline: 9px 12px; } .gpill .stars svg { width: 14px; height: 14px; } }
+
+/* One line of client logos. Still and scrollable by default; page.js sets it moving when motion is welcome. */
+.logos { --pause-r: max(4px, calc(var(--gutter) - 12px)); position: relative; background: var(--card); color: var(--text); }
+.logos :focus-visible { outline-color: var(--ink); }
+.logos__win { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #7d796a transparent; }
+.logos__win:focus-visible { outline-offset: -3px; }
+.logos__track { display: flex; width: max-content; }
+.logos__set { display: flex; align-items: center; gap: clamp(32px, 5vw, 52px); padding: 14px clamp(32px, 5vw, 52px) 14px var(--gutter); }
+.logos__set > li { flex: none; display: flex; align-items: center; height: 44px; }
+.logos__set img { max-width: none; mix-blend-mode: multiply; }
+.logos__mark { gap: 8px; font-size: 0.8rem; font-weight: 700; line-height: 1.15; }
+.logos__mark span { max-width: 7.4em; }
+.logos__copy { display: none; }
+.logos__pause { position: absolute; right: var(--pause-r); top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-2); display: grid; place-items: center; cursor: pointer; font: inherit; }
+.logos__pause[hidden] { display: none; }
+.logos__pause::before { content: ""; position: absolute; inset: 6px; border: 1.5px solid #7d796a; border-radius: 50%; background: var(--card); }
+.logos__pause:hover::before { border-color: var(--ink); }
+.logos__pause svg { position: relative; width: 16px; height: 16px; }
+.logos__pause .i-play, .is-paused .logos__pause .i-pause { display: none; }
+.is-paused .logos__pause .i-play { display: block; }
+.is-moving .logos__win { --fade: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - var(--pause-r) - 104px), transparent calc(100% - var(--pause-r) - 54px)); overflow: hidden; -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.is-moving .logos__set { padding-left: 0; }
+.is-moving .logos__copy { display: flex; }
+.is-moving .logos__track { animation: logos var(--logos-time, 72s) linear infinite; will-change: transform; }
+.is-idle .logos__track, .is-paused .logos__track { animation-play-state: paused; }
+@keyframes logos { to { transform: translate3d(-50%, 0, 0); } }
+@media (hover: hover) and (pointer: fine) { .logos__win:hover .logos__track { animation-play-state: paused; } }
 
 /* App screens */
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(66vw, 250px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 18px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
@@ -316,5 +351,6 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn, .bar, .site .browser, summary::after { transition: none; }
+  .is-moving .logos__track { animation: none; }
 }
-@media print { .bar, .jump, .skip { display: none; } body { background: #fff; color: #000; } }
+@media print { .bar, .jump, .skip, .logos__pause { display: none; } body { background: #fff; color: #000; } }
