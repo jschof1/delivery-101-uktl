@@ -42,7 +42,6 @@ const actions = (cls = "", on = "dark") => `
 const head = (id, h2, intro) => `<div class="band__head"><h2 id="${id}-h">${rich(h2)}</h2>${intro ? `<p>${rich(intro)}</p>` : ""}</div>`;
 const group = (g) => `<details class="inc"${g.open ? " open" : ""}><summary><span>${esc(g.title)}<small>${esc(g.benefit)}</small></span></summary><div class="details__body"><ul>${g.items.map((i) => `<li><b>${esc(i.title)}</b><span>${rich(i.text)}</span></li>`).join("")}</ul></div></details>`;
 const host = (url) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-const trades = [...new Set(c.sites.items.map((s) => s.group))];
 const radarText = rich(c.after.radar.text).replace("{radar}", `<b data-live="radar">${esc(c.after.radar.fallback)}</b>`);
 
 const html = `<!doctype html>
@@ -85,13 +84,13 @@ const html = `<!doctype html>
     <div class="hero__head">
       <h1 id="hero-h">${esc(c.hero.h1a)} <span class="y">${esc(c.hero.h1b)}</span></h1>
       <p class="hero__sub">${rich(c.hero.sub)}</p>
+      <p class="hero__price">${rich(c.hero.price)}</p>
     </div>
     <div class="collage">
       ${browser(c.hero.site.url, c.hero.site.img, c.hero.site.alt, { eager: true, sizes: "(min-width: 940px) 500px, 80vw" })}
       ${phone(c.hero.app.img, c.hero.app.alt, { eager: true })}
     </div>
     <div class="hero__act">
-      <p class="hero__price">${rich(c.hero.price)}</p>
       ${actions("hero__cta")}
       <ul class="ticks">${c.hero.ticks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
     </div>
@@ -116,12 +115,8 @@ const html = `<!doctype html>
 <section class="band band--paper" id="websites" aria-labelledby="websites-h">
   <div class="wrap">
     ${head("websites", c.sites.h2, c.sites.intro)}
-    <div class="filters" role="group" aria-label="Filter websites by trade">
-      <button class="chip" type="button" aria-pressed="true" data-filter="all">All ${c.sites.items.length}</button>
-      ${trades.map((t) => `<button class="chip" type="button" aria-pressed="false" data-filter="${esc(t)}">${esc(t)}</button>`).join("")}
-    </div>
     <ul class="sites" id="sites-list">
-      ${c.sites.items.map((s) => `<li class="site-li" data-group="${esc(s.group)}"><a class="site" href="${s.url}" target="_blank" rel="noopener">
+      ${c.sites.items.map((s) => `<li class="site-li"><a class="site" href="${s.url}" target="_blank" rel="noopener">
         ${browser(host(s.url), s.id, `Home page of the ${s.name} website`)}
         <span class="site__name">${esc(s.name)}</span>
         <span class="site__trade">${esc(s.trade)}, ${esc(s.area)}</span>
@@ -149,7 +144,7 @@ const html = `<!doctype html>
   <div class="wrap reviews">
     <div class="reviews__head">
       <h2 id="reviews-h">${esc(c.reviews.h2)}</h2>
-      <p class="reviews__score">${stars}<b>${esc(c.reviews.rating)}</b> <span>${esc(c.reviews.count)}</span></p>
+      <p class="reviews__score">${stars}<span><b>${esc(c.reviews.rating)}</b> ${esc(c.reviews.count)}</span></p>
       <a class="link" href="${c.contact.googleProfile}" target="_blank" rel="noopener">${esc(c.reviews.link)}<span class="vh"> (opens in a new tab)</span></a>
     </div>
     <ul class="quotes">
@@ -207,6 +202,7 @@ const html = `<!doctype html>
     </div>
     <ul class="terms">
       ${c.price.terms.map((t) => `<li><b>${rich(t.title)}</b><span>${rich(t.text)}</span></li>`).join("\n      ")}
+      <li class="terms__more"><a class="link" href="${c.contact.termsUrl}">${esc(c.price.termsLink)}</a></li>
     </ul>
   </div>
 </section>
@@ -250,7 +246,7 @@ const html = `<!doctype html>
         <li><a href="mailto:${c.contact.email}">${esc(c.contact.email)}</a></li>
         <li><a href="https://uktradeleads.com/">uktradeleads.com</a></li>
         <li><a href="https://uktradeleads.com/pricing/">Pricing</a></li>
-        <li><a href="https://uktradeleads.com/terms/">Terms</a></li>
+        <li><a href="${c.contact.termsUrl}">Terms</a></li>
         <li><a href="https://uktradeleads.com/privacy-policy/">Privacy</a></li>
       </ul>
       <p>${rich(c.foot.note)}</p>

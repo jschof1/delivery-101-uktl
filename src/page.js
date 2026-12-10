@@ -1,19 +1,6 @@
 (function () {
   document.documentElement.classList.add("js");
 
-  // Trade filter for the website gallery. Without JS every site shows.
-  var chips = document.querySelectorAll(".chip[data-filter]");
-  var sites = document.querySelectorAll(".site-li");
-  var list = document.getElementById("sites-list");
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      var f = chip.getAttribute("data-filter");
-      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-      sites.forEach(function (li) { li.hidden = f !== "all" && li.getAttribute("data-group") !== f; });
-      if (list) list.scrollLeft = 0;
-    });
-  });
-
   if ("IntersectionObserver" in window) {
     // Mark the section in view on the jump links.
     var links = document.querySelectorAll(".jump a");
@@ -32,7 +19,7 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
 
-    // Phone action bar: show it once the hero buttons are off screen, hide it again beside the closing buttons.
+    // Phone action bar: it stays away while the hero, the price buttons or the closing buttons are on screen.
     var bar = document.querySelector(".bar");
     var seen = {};
     var watch = new IntersectionObserver(function (entries) {
@@ -40,7 +27,16 @@
       var any = Object.keys(seen).some(function (k) { return seen[k]; });
       if (bar) bar.classList.toggle("is-on", !any);
     });
-    document.querySelectorAll(".hero__cta, .close__cta").forEach(function (el) { watch.observe(el); });
+    document.querySelectorAll(".hero, .price__cta, .close__cta").forEach(function (el) { watch.observe(el); });
+
+    // Keep the page's bottom space equal to the bar's real height, so it never covers the focused item
+    // when text is enlarged.
+    if (bar && "ResizeObserver" in window) {
+      new ResizeObserver(function () {
+        var h = bar.offsetHeight;
+        document.documentElement.style.setProperty("--bar-h", (h || 0) + "px");
+      }).observe(bar);
+    }
   } else {
     var b = document.querySelector(".bar");
     if (b) b.classList.add("is-on");

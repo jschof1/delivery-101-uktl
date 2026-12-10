@@ -41,11 +41,13 @@ const banned = [
   [/leadconnector\.com\/|apps\.apple\.com|play\.google\.com/i, "old third-party app links"],
   [/wistia/i, "the old explainer video (it describes review filtering)"],
   [/only (the )?happy customers|filter(s|ing)? (out )?(bad|negative) reviews/i, "review gating"],
+  [/(?<!aim to )repl(y|ies) (to you )?within 2 working days/i, "a reply time stated as a promise: it is a target, so say \"we aim to\""],
+  [/quoted as written/i, "reviews are excerpts, so do not call them quoted as written"],
 ];
 for (const [re, why] of banned) if (re.test(html)) fail(`Banned wording (${why}): ${re}`);
 
 // 3. Price and terms must be stated the canonical way.
-for (const must of ["£197", "No setup fee", "No minimum term", "30-day money-back guarantee", "3 full monthly payments", "charged on top at provider rates", "second monthly payment clears"]) {
+for (const must of ["£197", "No setup fee", "No minimum term", "30-day money-back guarantee", "within 30 days of your first payment", "third-party usage and registrar fees", "3 full monthly payments", "no undisputed arrears", "charged on top at provider rates", "second monthly payment clears"]) {
   if (!text.toLowerCase().includes(must.toLowerCase())) fail(`Missing canonical term: "${must}"`);
 }
 
@@ -68,13 +70,11 @@ for (const f of ["assets/img/og.png", "assets/img/uktl-logo.webp", "favicon.ico"
 if (!/<meta name="robots" content="noindex, nofollow">/.test(html)) fail("The page should stay noindex: it is sent to leads, not found by search");
 
 // 5. Proof hygiene.
-const groups = {};
-for (const s of c.sites.items) groups[s.trade.toLowerCase()] = (groups[s.trade.toLowerCase()] || 0) + 1;
-for (const r of c.results.items) {
-  const t = r.trade.toLowerCase();
-  const match = c.sites.items.filter((s) => s.trade.toLowerCase().includes(t) || s.name.toLowerCase().includes(t));
-  if (match.length === 1) fail(`Result card "${r.trade}" matches exactly one gallery site (${match[0].name}), which would name the client`);
-}
+// The businesses behind the result cards are on the private held-names list, so check 1 keeps them out of
+// the gallery. When a card's trade also appears in the gallery, the page must say the two do not overlap,
+// or a reader will pin the result on the wrong client.
+const overlap = c.results.items.filter((r) => c.sites.items.some((s) => `${s.trade} ${s.name}`.toLowerCase().includes(r.trade.toLowerCase())));
+if (overlap.length && !c.results.intro.includes(c.results.separate)) fail(`Result cards (${overlap.map((r) => r.trade).join(", ")}) share a trade with a gallery site, so the results intro must say "${c.results.separate}"`);
 if (new Set(c.sites.items.map((s) => s.url)).size !== c.sites.items.length) fail("Duplicate site in the gallery");
 const today = new Date().toISOString().slice(0, 10);
 if (today > recheckBy) warns.push(`Proof figures were due a re-check by ${recheckBy}. Refresh the numbers in src/content.mjs and move the dates on.`);

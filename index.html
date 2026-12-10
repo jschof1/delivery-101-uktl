@@ -37,6 +37,7 @@
   --muted: #b4bdb9;
   --soft: #dcd9d0;
   --line: #36413e;
+  --line-strong: #6b7a75;
   --text: #172120;
   --text-2: #36413e;
   --text-muted: #5a6662;
@@ -52,8 +53,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; }
-body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--font-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; padding-bottom: var(--bar-h); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; scroll-padding-bottom: calc(var(--bar-h) + 12px); }
+body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; padding-bottom: var(--bar-h); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -78,7 +79,7 @@ strong, b { font-weight: 700; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn--primary { background: var(--yellow); color: var(--ink); }
 .btn--primary:hover { background: #ffd23d; }
-.btn--ghost { border-color: var(--line); color: var(--paper); }
+.btn--ghost { border-color: var(--line-strong); color: var(--paper); }
 .btn--ghost:hover { border-color: var(--yellow); }
 .btn--ink { background: var(--ink); color: var(--paper); }
 .btn--ink:hover { background: #22302d; }
@@ -88,27 +89,28 @@ strong, b { font-weight: 700; }
 .link:hover { text-decoration-color: currentColor; }
 
 /* Header */
-.top__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.top__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 16px; }
 .top__logo { display: inline-flex; align-items: center; min-height: 44px; }
 .top__logo img { width: 150px; height: 45px; }
 .top__call { min-height: 44px; padding: 8px 14px; font-size: 0.95rem; }
 @media (max-width: 420px) { .top__logo img { width: 128px; height: auto; } .top__call .wide { display: none; } }
+@media (max-width: 360px) { .top__logo img { width: 108px; } .top__in { column-gap: 8px; } }
 .top__call b { white-space: nowrap; }
-@media (max-width: 360px) { .hero h1 { font-size: 2.35rem; } .top__call { padding-inline: 10px; font-size: 0.9rem; gap: 6px; } .btn { padding-inline: 12px; font-size: 0.95rem; white-space: nowrap; } }
+@media (max-width: 360px) { .hero h1 { font-size: min(2.35rem, 13vw); } .top__call { padding-inline: 10px; font-size: 0.9rem; gap: 6px; } .btn { padding-inline: 12px; font-size: 0.95rem; } }
 
 /* Hero */
 .hero { overflow: clip; }
-.hero__in { display: grid; gap: 28px; padding-block: clamp(12px, 4vw, 48px) clamp(40px, 6vw, 72px); }
-.hero h1 { font-size: clamp(2.7rem, 9.4vw, 4.1rem); font-weight: 700; }
+.hero__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: clamp(12px, 4vw, 48px) clamp(40px, 6vw, 72px); }
+.hero h1 { font-size: min(clamp(2.5rem, 9.4vw, 4.1rem), 13vw); font-weight: 700; }
 .hero h1 .y { color: var(--yellow); display: block; }
 .hero__sub { font-size: clamp(1.06rem, 2.3vw, 1.2rem); color: #e6e3da; max-width: 33em; margin-top: 18px; }
-.hero__price { font-size: 1.08rem; color: var(--soft); }
+.hero__price { font-size: 1.08rem; color: var(--soft); margin-top: 16px; }
 .hero__price strong { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; color: var(--paper); margin-right: 4px; }
-.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .ticks { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; font-size: 0.95rem; color: var(--soft); }
 .ticks li { padding-left: 24px; position: relative; }
 .ticks li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 13px; height: 7px; border-left: 2.5px solid var(--yellow); border-bottom: 2.5px solid var(--yellow); transform: rotate(-45deg); }
-/* Phones: headline, then the picture, then price and buttons. Wider screens: text left, picture right. */
+/* Phones: headline and price, then the picture, then the buttons. Wider screens: text left, picture right. */
 @media (min-width: 940px) {
   .hero__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 56px; row-gap: 24px; }
   .hero__head { grid-column: 1; grid-row: 1; align-self: end; }
@@ -186,12 +188,7 @@ strong, b { font-weight: 700; }
 .band--paper .note { color: var(--text-muted); }
 
 /* Websites: a swipe rail on phones, a grid on wider screens */
-.filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)) 18px; padding: 4px var(--gutter); }
-.filters::-webkit-scrollbar { display: none; }
-.chip { flex: none; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid #b9b4a4; background: transparent; color: var(--text); font-weight: 600; font-size: 0.95rem; cursor: pointer; white-space: nowrap; }
-.chip:hover { border-color: var(--text); }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.sites { display: grid; grid-auto-flow: column; grid-auto-columns: min(80vw, 330px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 22px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: #b9b4a4 transparent; }
+.sites { display: grid; grid-auto-flow: column; grid-auto-columns: min(80vw, 330px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 22px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: #7d796a transparent; }
 /* position: relative keeps the visually hidden link text inside the scroller, so it cannot widen the page. */
 .site-li { scroll-snap-align: start; position: relative; }
 .site { display: block; text-decoration: none; color: inherit; border-radius: 8px; }
@@ -203,7 +200,6 @@ strong, b { font-weight: 700; }
 .site:hover .browser { transform: translateY(-3px); }
 .site:hover .site__open { text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 700px) {
-  .filters { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; }
   .sites { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 22px; overflow: visible; margin-inline: 0; padding: 0; }
 }
 @media (min-width: 980px) { .sites { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -213,7 +209,7 @@ strong, b { font-weight: 700; }
 .result { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 20px; display: flex; flex-direction: column; }
 .result__trade { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
 .result__trade::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--good); flex: none; }
-.result__n { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 9vw, 3.8rem); line-height: 0.95; color: var(--yellow); margin-top: 16px; white-space: nowrap; }
+.result__n { font-family: var(--font-display); font-weight: 700; font-size: min(clamp(3rem, 9vw, 3.8rem), 17vw); line-height: 0.95; color: var(--yellow); margin-top: 16px; white-space: nowrap; }
 .result__l { margin-top: 8px; font-weight: 600; line-height: 1.35; }
 .result__more { margin-top: 12px; font-size: 0.93rem; color: #cfd5d1; line-height: 1.5; }
 .method { margin-top: 22px; }
@@ -233,8 +229,8 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 /* Reviews */
 .reviews__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; margin-bottom: 24px; }
 .reviews__head h2 { font-size: clamp(1.9rem, 5vw, 2.6rem); flex: 1 1 14rem; }
-.reviews__score { display: flex; align-items: center; gap: 8px; font-size: 1rem; color: var(--text-2); }
-.reviews__score b { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; color: var(--text); }
+.reviews__score { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 1rem; color: var(--text-2); }
+.reviews__score b { color: var(--text); }
 .stars { display: inline-flex; gap: 2px; color: var(--gold); }
 .stars svg { width: 20px; height: 20px; }
 .quotes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
@@ -245,7 +241,8 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .reviews__note { margin-top: 16px; }
 
 /* App screens */
-.rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(66vw, 250px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 18px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(66vw, 250px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 18px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.rail:focus-visible { outline-offset: -3px; }
 .rail > li { scroll-snap-align: start; }
 .screen figcaption { margin-top: 16px; }
 .screen h3 { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
@@ -254,7 +251,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 @media (min-width: 1100px) { .rail { grid-auto-columns: 1fr; overflow: visible; margin-inline: 0; padding-inline: 0; gap: 22px; } }
 
 /* After launch */
-.duo { display: grid; gap: 36px; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
 .duo__shot .phone { max-width: 240px; margin-inline: auto; }
 .cap { text-align: center; margin-top: 14px; max-width: 30em; margin-inline: auto; }
 @media (min-width: 900px) { .duo { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 56px; align-items: start; } .duo__shot .phone { max-width: 290px; } }
@@ -266,41 +263,43 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 @media (max-width: 480px) { .rhythm > li { grid-template-columns: 1fr; gap: 2px; } }
 .radar { margin-top: 24px; padding-left: 16px; border-left: 3px solid var(--yellow); font-size: 0.98rem; color: var(--text-2); }
 .radar b { color: var(--text); }
-.dfy { margin-top: clamp(40px, 6vw, 64px); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: clamp(20px, 4vw, 40px); display: grid; gap: 28px; }
+.dfy { margin-top: clamp(40px, 6vw, 64px); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: clamp(20px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .dfy h3 { font-size: clamp(1.7rem, 4.4vw, 2.2rem); }
 .dfy p { margin-top: 10px; color: var(--text-2); }
-.dfy__list { margin-top: 16px; display: grid; gap: 10px; }
+.dfy__list { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .dfy__list li, .inc li, .terms li { padding-left: 28px; position: relative; }
 .dfy__list li::before, .inc li::before, .terms li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 14px; height: 8px; border-left: 3px solid var(--gold); border-bottom: 3px solid var(--gold); transform: rotate(-45deg); }
 .dfy__shot img { width: 100%; max-width: 300px; margin-inline: auto; border-radius: 16px; border: 1px solid #1d2a2b; box-shadow: 0 14px 34px rgba(16, 24, 25, 0.18); }
 @media (min-width: 820px) { .dfy { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 48px; align-items: center; } }
 
 /* Price */
-.price { display: grid; gap: 32px; }
+.price { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 @media (min-width: 900px) { .price { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; } }
 .price__name { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; line-height: 1.1; }
-.price__fig { font-family: var(--font-display); font-weight: 700; font-size: clamp(5rem, 22vw, 9rem); line-height: 0.86; margin-top: 6px; }
+.price__fig { font-family: var(--font-display); font-weight: 700; font-size: min(clamp(5rem, 22vw, 9rem), 26vw); line-height: 0.86; margin-top: 6px; }
 .price__fig small { font-size: 0.24em; font-weight: 600; letter-spacing: 0; }
 .price__line { margin-top: 16px; font-size: 1.1rem; font-weight: 600; max-width: 26em; }
 .price__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .price__step { margin-top: 18px; font-size: 0.95rem; }
-.terms { display: grid; gap: 16px; }
+.terms { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .terms li b { display: block; font-size: 1.05rem; }
 .terms li span { display: block; font-size: 0.97rem; margin-top: 2px; }
 .band--yellow .terms li::before { border-color: var(--ink); }
+.terms li.terms__more::before { content: none; }
+.band--yellow .link { text-decoration-color: var(--ink); }
 @media (max-width: 480px) { .price__cta .btn { width: 100%; } }
 
 /* Included: two independent stacks, so opening a group never leaves a hole beside it */
-.included { display: grid; gap: 0 48px; align-items: start; }
-@media (min-width: 900px) { .included { grid-template-columns: 1fr 1fr; } }
+.included { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 48px; align-items: start; }
+@media (min-width: 900px) { .included { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .included__col details { border-top: 0; border-bottom: 1px solid var(--rule); }
 .included__col:first-child details:first-child { border-top: 1px solid var(--rule); }
 @media (min-width: 900px) { .included__col details:first-child { border-top: 1px solid var(--rule); } }
 .inc summary { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.1; }
 .inc summary small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.95rem; line-height: 1.4; color: var(--text-muted); margin-top: 4px; }
-.inc ul { display: grid; gap: 12px; }
+.inc ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .inc li b { display: block; color: var(--text); }
-.inc li span { font-size: 0.96rem; }
+.inc li span { font-size: 0.96rem; overflow-wrap: anywhere; }
 .faq { max-width: 50rem; }
 
 /* Close */
@@ -309,12 +308,14 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .close__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .close p.close__alt { margin-top: 22px; font-size: 0.98rem; color: var(--muted); }
 .close__alt strong { color: var(--paper); }
+.close__alt a { display: inline-block; padding-block: 11px; max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .close__cta .btn { width: 100%; } }
 .foot { border-top: 1px solid var(--line); padding-block: 28px 36px; font-size: 0.9rem; color: var(--muted); }
-.foot__in { display: grid; gap: 14px; }
+.foot__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .foot__in p + p, .foot__links + p { margin-top: 8px; }
-.foot__links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; }
-.foot a { color: var(--soft); display: inline-block; padding-block: 6px; }
+.foot__links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 4px; }
+.foot a { color: var(--soft); display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; overflow-wrap: anywhere; }
+.foot__links li { max-width: 100%; }
 .foot img { width: 128px; height: auto; }
 @media (min-width: 760px) { .foot__in { grid-template-columns: auto 1fr; gap: 40px; align-items: start; } }
 
@@ -323,6 +324,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .bar .btn { flex: 1; min-height: 48px; padding: 10px 12px; }
 .js .bar:not(.is-on) { transform: translateY(110%); visibility: hidden; }
 @media (max-width: 759px) { .bar { display: flex; } :root { --bar-h: 70px; } }
+.bar .btn { overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -346,7 +348,8 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   <div class="wrap hero__in">
     <div class="hero__head">
       <h1 id="hero-h">Your trade website and phone app. <span class="y">Built for you. Checked every week.</span></h1>
-      <p class="hero__sub">We build your website, set up your Google profile, text back missed calls and put every enquiry in one app on your phone. See the live sites, try the app and read the terms.</p>
+      <p class="hero__sub">We build your website, set up your Google profile, text back missed calls and put your website enquiries, calls and texts in one app on your phone.</p>
+      <p class="hero__price"><strong>£197 a month.</strong> No setup fee. No minimum term.</p>
     </div>
     <div class="collage">
       
@@ -358,7 +361,6 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 <div class="phone"><img src="/assets/img/app/today.webp" width="600" height="1298" alt="The Today screen of the phone app on our demo account: seven people waiting on a reply, a missed call to return, today's job and a 4.9 Google rating."></div>
     </div>
     <div class="hero__act">
-      <p class="hero__price"><strong>£197 a month.</strong> No setup fee. No minimum term.</p>
       
 <div class="hero__cta">
   <a class="btn btn--primary" href="https://uktradeleads.com/book-a-call" data-cta="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a quick call</a>
@@ -373,11 +375,11 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   <div class="wrap">
     <ul class="strip__in">
       <li><a class="strip__item" href="#websites"><span class="strip__n">55</span><span class="strip__l">websites we built that are live today</span></a></li>
-      <li><a class="strip__item" href="#results"><span class="strip__n">70</span><span class="strip__l">confirmed enquiries logged for current clients in the last 30 days</span></a></li>
-      <li><a class="strip__item" href="#results"><span class="strip__n">38</span><span class="strip__l">more Google reviews across 13 client profiles in 27 days</span></a></li>
-      <li><a class="strip__item" href="#websites"><span class="strip__n">14</span><span class="strip__l">trades and services, across 8 UK regions</span></a></li>
+      <li><a class="strip__item" href="#websites"><span class="strip__n">25</span><span class="strip__l">trades and services, across 10 UK regions</span></a></li>
+      <li><a class="strip__item" href="#results"><span class="strip__n">70</span><span class="strip__l">confirmed enquiries for current clients, 9 Nov to 9 Dec</span></a></li>
+      <li><a class="strip__item" href="#results"><span class="strip__n">38</span><span class="strip__l">more Google reviews on 13 client profiles, 10 Nov to 7 Dec</span></a></li>
     </ul>
-    <p class="strip__note">Counted on 9 December 2026 from our billing, enquiry and Google records.</p>
+    <p class="strip__note">Counted on 9 and 10 December 2026 from our billing, enquiry and Google records.</p>
   </div>
 </section>
 
@@ -390,32 +392,8 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 <section class="band band--paper" id="websites" aria-labelledby="websites-h">
   <div class="wrap">
     <div class="band__head"><h2 id="websites-h">Live websites we built for trades</h2><p>Every business here is a current client. Tap one to open the real site in a new tab.</p></div>
-    <div class="filters" role="group" aria-label="Filter websites by trade">
-      <button class="chip" type="button" aria-pressed="true" data-filter="all">All 12</button>
-      <button class="chip" type="button" aria-pressed="false" data-filter="Building &amp; roofing">Building &amp; roofing</button><button class="chip" type="button" aria-pressed="false" data-filter="Plumbing &amp; heating">Plumbing &amp; heating</button><button class="chip" type="button" aria-pressed="false" data-filter="Outdoor &amp; specialist">Outdoor &amp; specialist</button>
-    </div>
     <ul class="sites" id="sites-list">
-      <li class="site-li" data-group="Building &amp; roofing"><a class="site" href="https://arroofingltd.co.uk/" target="_blank" rel="noopener">
-        
-<div class="browser">
-  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">arroofingltd.co.uk</span></div>
-  <img src="/assets/img/sites/ar-roofing-800.webp" srcset="/assets/img/sites/ar-roofing-480.webp 480w, /assets/img/sites/ar-roofing-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the A.R Roofing website" loading="lazy" decoding="async">
-</div>
-        <span class="site__name">A.R Roofing</span>
-        <span class="site__trade">Roofing, Leeds &amp; Yorkshire</span>
-        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
-      </a></li>
-      <li class="site-li" data-group="Plumbing &amp; heating"><a class="site" href="https://premierheatingmanchester.co.uk/" target="_blank" rel="noopener">
-        
-<div class="browser">
-  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">premierheatingmanchester.co.uk</span></div>
-  <img src="/assets/img/sites/premier-heating-800.webp" srcset="/assets/img/sites/premier-heating-480.webp 480w, /assets/img/sites/premier-heating-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the Premier Heating website" loading="lazy" decoding="async">
-</div>
-        <span class="site__name">Premier Heating</span>
-        <span class="site__trade">Boilers &amp; heating, Salford &amp; Manchester</span>
-        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
-      </a></li>
-      <li class="site-li" data-group="Outdoor &amp; specialist"><a class="site" href="https://kwpaving.co.uk/" target="_blank" rel="noopener">
+      <li class="site-li"><a class="site" href="https://kwpaving.co.uk/" target="_blank" rel="noopener">
         
 <div class="browser">
   <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">kwpaving.co.uk</span></div>
@@ -425,37 +403,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <span class="site__trade">Paving &amp; landscaping, Telford &amp; Shropshire</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
-      <li class="site-li" data-group="Plumbing &amp; heating"><a class="site" href="https://iqplumbing.co.uk/" target="_blank" rel="noopener">
-        
-<div class="browser">
-  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">iqplumbing.co.uk</span></div>
-  <img src="/assets/img/sites/iq-plumbing-800.webp" srcset="/assets/img/sites/iq-plumbing-480.webp 480w, /assets/img/sites/iq-plumbing-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the IQ Plumbing website" loading="lazy" decoding="async">
-</div>
-        <span class="site__name">IQ Plumbing</span>
-        <span class="site__trade">Plumbing, South London</span>
-        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
-      </a></li>
-      <li class="site-li" data-group="Building &amp; roofing"><a class="site" href="https://baconstructionltd.com/" target="_blank" rel="noopener">
-        
-<div class="browser">
-  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">baconstructionltd.com</span></div>
-  <img src="/assets/img/sites/ba-construction-800.webp" srcset="/assets/img/sites/ba-construction-480.webp 480w, /assets/img/sites/ba-construction-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the B &amp; A Construction website" loading="lazy" decoding="async">
-</div>
-        <span class="site__name">B &amp; A Construction</span>
-        <span class="site__trade">Extensions &amp; renovations, Thatcham &amp; Newbury</span>
-        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
-      </a></li>
-      <li class="site-li" data-group="Outdoor &amp; specialist"><a class="site" href="https://total-wraps.com/" target="_blank" rel="noopener">
-        
-<div class="browser">
-  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">total-wraps.com</span></div>
-  <img src="/assets/img/sites/total-wraps-800.webp" srcset="/assets/img/sites/total-wraps-480.webp 480w, /assets/img/sites/total-wraps-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the Total Wraps website" loading="lazy" decoding="async">
-</div>
-        <span class="site__name">Total Wraps</span>
-        <span class="site__trade">Kitchen wrapping, Glasgow</span>
-        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
-      </a></li>
-      <li class="site-li" data-group="Plumbing &amp; heating"><a class="site" href="https://gastechessex.co.uk/" target="_blank" rel="noopener">
+      <li class="site-li"><a class="site" href="https://gastechessex.co.uk/" target="_blank" rel="noopener">
         
 <div class="browser">
   <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">gastechessex.co.uk</span></div>
@@ -465,7 +413,37 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <span class="site__trade">Heating &amp; plumbing, Westcliff-on-Sea, Essex</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
-      <li class="site-li" data-group="Building &amp; roofing"><a class="site" href="https://rsconceptbuild.co.uk/" target="_blank" rel="noopener">
+      <li class="site-li"><a class="site" href="https://baconstructionltd.com/" target="_blank" rel="noopener">
+        
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">baconstructionltd.com</span></div>
+  <img src="/assets/img/sites/ba-construction-800.webp" srcset="/assets/img/sites/ba-construction-480.webp 480w, /assets/img/sites/ba-construction-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the B &amp; A Construction website" loading="lazy" decoding="async">
+</div>
+        <span class="site__name">B &amp; A Construction</span>
+        <span class="site__trade">Extensions &amp; renovations, Thatcham &amp; Newbury</span>
+        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
+      </a></li>
+      <li class="site-li"><a class="site" href="https://allaspectsroofingspecialists.com/" target="_blank" rel="noopener">
+        
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">allaspectsroofingspecialists.com</span></div>
+  <img src="/assets/img/sites/all-aspects-roofing-800.webp" srcset="/assets/img/sites/all-aspects-roofing-480.webp 480w, /assets/img/sites/all-aspects-roofing-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the All Aspects Roofing website" loading="lazy" decoding="async">
+</div>
+        <span class="site__name">All Aspects Roofing</span>
+        <span class="site__trade">Roofing, Kent, Surrey &amp; London</span>
+        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
+      </a></li>
+      <li class="site-li"><a class="site" href="https://total-wraps.com/" target="_blank" rel="noopener">
+        
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">total-wraps.com</span></div>
+  <img src="/assets/img/sites/total-wraps-800.webp" srcset="/assets/img/sites/total-wraps-480.webp 480w, /assets/img/sites/total-wraps-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the Total Wraps website" loading="lazy" decoding="async">
+</div>
+        <span class="site__name">Total Wraps</span>
+        <span class="site__trade">Kitchen wrapping, Glasgow</span>
+        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
+      </a></li>
+      <li class="site-li"><a class="site" href="https://rsconceptbuild.co.uk/" target="_blank" rel="noopener">
         
 <div class="browser">
   <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">rsconceptbuild.co.uk</span></div>
@@ -475,7 +453,27 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <span class="site__trade">Extensions &amp; lofts, St Albans &amp; Hertfordshire</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
-      <li class="site-li" data-group="Outdoor &amp; specialist"><a class="site" href="https://mucinaexternalworks.co.uk/" target="_blank" rel="noopener">
+      <li class="site-li"><a class="site" href="https://arroofingltd.co.uk/" target="_blank" rel="noopener">
+        
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">arroofingltd.co.uk</span></div>
+  <img src="/assets/img/sites/ar-roofing-800.webp" srcset="/assets/img/sites/ar-roofing-480.webp 480w, /assets/img/sites/ar-roofing-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the A.R Roofing website" loading="lazy" decoding="async">
+</div>
+        <span class="site__name">A.R Roofing</span>
+        <span class="site__trade">Roofing, Leeds &amp; Yorkshire</span>
+        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
+      </a></li>
+      <li class="site-li"><a class="site" href="https://karklinik.com/" target="_blank" rel="noopener">
+        
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">karklinik.com</span></div>
+  <img src="/assets/img/sites/kar-klinik-800.webp" srcset="/assets/img/sites/kar-klinik-480.webp 480w, /assets/img/sites/kar-klinik-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the Kar Klinik website" loading="lazy" decoding="async">
+</div>
+        <span class="site__name">Kar Klinik</span>
+        <span class="site__trade">MOTs, servicing &amp; repairs, South East London</span>
+        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
+      </a></li>
+      <li class="site-li"><a class="site" href="https://mucinaexternalworks.co.uk/" target="_blank" rel="noopener">
         
 <div class="browser">
   <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">mucinaexternalworks.co.uk</span></div>
@@ -485,7 +483,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <span class="site__trade">Wall insulation &amp; rendering, South London, Surrey &amp; Kent</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
-      <li class="site-li" data-group="Building &amp; roofing"><a class="site" href="https://ultimatepaintersrenovations.co.uk/" target="_blank" rel="noopener">
+      <li class="site-li"><a class="site" href="https://ultimatepaintersrenovations.co.uk/" target="_blank" rel="noopener">
         
 <div class="browser">
   <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">ultimatepaintersrenovations.co.uk</span></div>
@@ -495,7 +493,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <span class="site__trade">Renovations &amp; decorating, London</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
-      <li class="site-li" data-group="Outdoor &amp; specialist"><a class="site" href="https://neatifycarpetandsofa.co.uk/" target="_blank" rel="noopener">
+      <li class="site-li"><a class="site" href="https://neatifycarpetandsofa.co.uk/" target="_blank" rel="noopener">
         
 <div class="browser">
   <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">neatifycarpetandsofa.co.uk</span></div>
@@ -505,7 +503,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <span class="site__trade">Carpet &amp; sofa cleaning, Liverpool</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
-      <li class="site-li" data-group="Building &amp; roofing"><a class="site" href="https://allaspectshomeimprovement.co.uk/" target="_blank" rel="noopener">
+      <li class="site-li"><a class="site" href="https://allaspectshomeimprovement.co.uk/" target="_blank" rel="noopener">
         
 <div class="browser">
   <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">allaspectshomeimprovement.co.uk</span></div>
@@ -522,15 +520,15 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
 <section class="band" id="results" aria-labelledby="results-h">
   <div class="wrap">
-    <div class="band__head"><h2 id="results-h">What it is doing for clients right now</h2><p>Four current clients, measured from Google Search Console, website analytics, Google Maps scans and logged enquiries. We keep them anonymous until a client agrees in writing to be named.</p></div>
+    <div class="band__head"><h2 id="results-h">Recent results for current clients</h2><p>Four current clients, none of them in the gallery above. We keep results anonymous until a client agrees in writing to be named.</p></div>
     <ul class="results">
-      <li class="result"><span class="result__trade">Plumbing</span><span class="result__n">20</span><span class="result__l">confirmed enquiries in 30 days</span><span class="result__more">The same business gained 22 more five-star Google reviews in 27 days.</span></li>
-      <li class="result"><span class="result__trade">Damp proofing</span><span class="result__n">+55.6%</span><span class="result__l">more clicks from Google search in 28 days</span><span class="result__more">With 22 taps on the website's phone number and 16 enquiries sent through the site in the same 28 days.</span></li>
-      <li class="result"><span class="result__trade">Pest control</span><span class="result__n">38 of 49</span><span class="result__l">points across their area where they show in Google Maps' top 10</span><span class="result__more">Scanned for the search &quot;pest control&quot;. Clicks from Google search rose 31.8% in 28 days.</span></li>
-      <li class="result"><span class="result__trade">Heating</span><span class="result__n">14</span><span class="result__l">confirmed enquiries in 30 days</span><span class="result__more">In October the owner told us enquiries were turning into jobs.</span></li>
+      <li class="result"><span class="result__trade">Plumbing</span><span class="result__n">20</span><span class="result__l">confirmed enquiries in 30 days</span><span class="result__more">9 Nov to 9 Dec. The same business gained 22 more five-star Google reviews between 10 Nov and 7 Dec.</span></li>
+      <li class="result"><span class="result__trade">Damp proofing</span><span class="result__n">+55.6%</span><span class="result__l">more clicks from Google search in 28 days</span><span class="result__more">Against the 28 days before. Over a separate 28 days the website logged 22 taps on its phone number and 16 enquiry forms sent.</span></li>
+      <li class="result"><span class="result__trade">Pest control</span><span class="result__n">38 of 49</span><span class="result__l">points in their area where they show in Google Maps' top 10</span><span class="result__more">Scanned on 3 December for the search &quot;pest control&quot;. Clicks from Google search rose 31.8% against the 28 days before.</span></li>
+      <li class="result"><span class="result__trade">Heating</span><span class="result__n">14</span><span class="result__l">confirmed enquiries in 30 days</span><span class="result__more">9 Nov to 9 Dec. Forms, calls and messages, each matched to a real contact.</span></li>
     </ul>
     <div class="method">
-      <details><summary>How we count these</summary><div class="details__body"><p><strong>Confirmed enquiries</strong> are forms, calls and messages matched to a real person, counted once per person, over 30 days.</p><p><strong>Search clicks</strong> come from Google Search Console and compare the latest 28 days with the 28 days before.</p><p><strong>Phone taps and website enquiries</strong> come from the site's own analytics over 28 days. A tap on the phone number is not the same as a completed call.</p><p><strong>Maps positions</strong> come from a scan of 49 points spread across the client's area.</p><p><strong>Review counts</strong> compare the same Google profiles on two dates.</p></div></details>
+      <details><summary>How we count these</summary><div class="details__body"><p>The figures come from Google Search Console, website analytics, Google Maps scans and our enquiry records.</p><p><strong>Confirmed enquiries</strong> are forms, calls, messages and logged leads matched to a real contact, counted once per contact for each business, from 9 November to 9 December.</p><p><strong>Search clicks</strong> come from Google Search Console and compare 9 November to 6 December with the 28 days before.</p><p><strong>Phone taps and forms</strong> come from the website's own analytics, 11 November to 8 December. A tap on the phone number is not the same as a completed call.</p><p><strong>Maps positions</strong> come from a scan of 49 points spread across the client's area on 3 December.</p><p><strong>Review counts</strong> are the net change on the same Google profiles between 10 November and 7 December.</p><p><strong>Websites live today</strong> counts every site we have built that still loads on its own domain, for current and past clients. Trades and regions are counted across those sites.</p></div></details>
     </div>
     <p class="note band__foot">Checked on 9 December 2026. Results vary by trade, area, reviews and how fast you reply. We do not promise a set number of jobs or a Google ranking.</p>
   </div>
@@ -540,15 +538,14 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   <div class="wrap reviews">
     <div class="reviews__head">
       <h2 id="reviews-h">What clients say on Google</h2>
-      <p class="reviews__score"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span><b>5.0</b> <span>from 3 reviews</span></p>
+      <p class="reviews__score"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span><span><b>5.0</b> on Google, from 3 reviews</span></p>
       <a class="link" href="https://www.google.com/maps?cid=1074840485644830459" target="_blank" rel="noopener">Read them on Google<span class="vh"> (opens in a new tab)</span></a>
     </div>
     <ul class="quotes">
-      <li class="quote"><blockquote><p>Such an amazing company, not the like corporates, honest, family run and open, always there to help and will highly recommend especially for traders. Thanks Rich and Jack.</p></blockquote><p class="quote__by"><b>The Secret Chords of David</b> Google review</p></li>
-      <li class="quote"><blockquote><p>Jack has been responsive, patient and collaborative throughout, and he has been willing to take feedback on board and keep refining the work until we get to the right outcome.</p></blockquote><p class="quote__by"><b>Pedro N.</b> Google review</p></li>
-      <li class="quote"><blockquote><p>Ive been using Jack's services for my company and its been great. Highly recommend</p></blockquote><p class="quote__by"><b>Fouad B.</b> Google review</p></li>
+      <li class="quote"><blockquote><p>Such an amazing company, not the like corporates, honest, family run and open, always there to help and will highly recommend especially for traders. Thanks Rich and Jack.</p></blockquote><p class="quote__by"><b>David</b> Google review</p></li>
+      <li class="quote"><blockquote><p>Ive been using Jack's services for my company and its been great. Highly recommend</p></blockquote><p class="quote__by"><b>Fouad</b> Google review</p></li>
     </ul>
-    <p class="note reviews__note">Read on 9 December 2026. Quoted as written on our Google profile.</p>
+    <p class="note reviews__note">Excerpts from reviews on our Google profile, read on 9 December 2026.</p>
   </div>
 </section>
 
@@ -559,13 +556,13 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
       <li><figure class="screen">
 <div class="phone"><img src="/assets/img/app/today.webp" width="600" height="1298" alt="Today screen: seven people waiting, a missed call to return, a power flush at 09:00, £1,420 owed and a 4.9 rating from 61 reviews." loading="lazy" decoding="async"></div><figcaption><h3><span class="step-n" aria-hidden="true">1</span>See who needs you</h3><p>Open it in the morning: who is waiting on a reply, missed calls to return, today's jobs and your Google rating.</p></figcaption></figure></li>
       <li><figure class="screen">
-<div class="phone"><img src="/assets/img/app/lead.webp" width="600" height="1298" alt="An enquiry from a customer with no hot water, the automatic first reply sent in the business name, and buttons to call, book a visit, quote or mark the job done." loading="lazy" decoding="async"></div><figcaption><h3><span class="step-n" aria-hidden="true">2</span>Reply while you're on site</h3><p>A website enquiry arrives with the job details and gets an automatic first reply in your name. Call, book a visit or send a quote from the same screen.</p></figcaption></figure></li>
+<div class="phone"><img src="/assets/img/app/lead.webp" width="600" height="1298" alt="An enquiry from a customer with no hot water, the automatic first reply sent in the business name, and buttons to call, book a visit, quote or mark the job done." loading="lazy" decoding="async"></div><figcaption><h3><span class="step-n" aria-hidden="true">2</span>Reply while you're on site</h3><p>A website enquiry arrives with the job details, and the first reply we set up goes out in your name. Call, book a visit or write a quote from the same screen.</p></figcaption></figure></li>
       <li><figure class="screen">
-<div class="phone"><img src="/assets/img/app/autopilot.webp" width="600" height="1298" alt="Follow-ups on autopilot: quote chasing switched on, with the next texts lined up and a cancel button beside each one." loading="lazy" decoding="async"></div><figcaption><h3><span class="step-n" aria-hidden="true">3</span>Quiet quotes get chased</h3><p>When a quote goes quiet, the customer gets a nudge on day 2, 5 and 10, in your name. You see the wording first and can stop any text.</p></figcaption></figure></li>
+<div class="phone"><img src="/assets/img/app/autopilot.webp" width="600" height="1298" alt="Follow-ups on autopilot: quote chasing switched on, with the next texts lined up and a cancel button beside each one." loading="lazy" decoding="async"></div><figcaption><h3><span class="step-n" aria-hidden="true">3</span>Quiet quotes get chased</h3><p>Switch on quote chasing and a quote that goes quiet gets a nudge on day 2, 5 and 10, in your name. You see the wording first and can stop any text.</p></figcaption></figure></li>
       <li><figure class="screen">
 <div class="phone"><img src="/assets/img/app/reviews.webp" width="600" height="1298" alt="Reviews screen: three finished jobs ready to ask, with buttons to ask all three, share a link or show a QR code." loading="lazy" decoding="async"></div><figcaption><h3><span class="step-n" aria-hidden="true">4</span>Ask for the review</h3><p>Finished jobs line up ready to ask, by text, link or QR code. Every customer gets the same chance to leave a public review.</p></figcaption></figure></li>
       <li><figure class="screen">
-<div class="phone"><img src="/assets/img/app/results-enquiries.webp" width="600" height="1298" alt="Results screen on the demo account: 17 enquiries, 1,284 website visitors, an 11 minute typical reply time and a chart of enquiries each week." loading="lazy" decoding="async"></div><figcaption><h3><span class="step-n" aria-hidden="true">5</span>See what came in</h3><p>Enquiries, website visitors, how fast you reply and what has been paid, in one place.</p></figcaption></figure></li>
+<div class="phone"><img src="/assets/img/app/results-enquiries.webp" width="600" height="1298" alt="Results screen on the demo account: 17 enquiries, 1,284 website visitors, an 11 minute typical reply time and a chart of enquiries each week." loading="lazy" decoding="async"></div><figcaption><h3><span class="step-n" aria-hidden="true">5</span>See what came in</h3><p>Enquiries, website visitors and how fast you reply, in one place.</p></figcaption></figure></li>
     </ol>
     <div class="band__foot">
       <a class="btn btn--primary" href="https://portal-demo.uktradeleads.com" target="_blank" rel="noopener" data-cta="demo">Try the demo app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></a>
@@ -576,27 +573,27 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
 <section class="band band--paper" id="after" aria-labelledby="after-h">
   <div class="wrap">
-    <div class="band__head"><h2 id="after-h">We don't build it and disappear</h2><p>The build is week one. After that we keep checking your site, your enquiry routes and your account, and you can see what we have done in the app.</p></div>
+    <div class="band__head"><h2 id="after-h">We don't build it and disappear</h2><p>Building it is the start. After launch we keep checking your website and whether enquiries are still coming through, and you can message us from the app.</p></div>
     <div class="duo">
       <figure class="duo__shot">
-<div class="phone"><img src="/assets/img/app/service.webp" width="600" height="1298" alt="Your service screen on the demo account: a named contact, Richard, with message and call buttons, the next check-in date and a list including Is everything working, Your requests and What we've done for you." loading="lazy" decoding="async"></div><figcaption class="note cap">From the demo account. Your named contact, your next check-in and a log of what we have done.</figcaption></figure>
+<div class="phone"><img src="/assets/img/app/service.webp" width="600" height="1298" alt="Your service screen on the demo account: a named contact, Richard, with message and call buttons, the next check-in date and a list including Is everything working, Your requests and What we've done for you." loading="lazy" decoding="async"></div><figcaption class="note cap">From our demo account, which has every feature switched on: your contact, the next check-in and a log of work done.</figcaption></figure>
       <div>
         <ul class="rhythm">
-          <li><span class="when">Week one</span><div><b>We build and connect it all</b><span>Website, Google profile, quote forms, business number and your app, once your details and access are in. Our target is 7 days.</span></div></li>
-          <li><span class="when">Every 5 minutes</span><div><b>The app checks for you</b><span>A new enquiry, missed call or customer reply sends an alert to your phone.</span></div></li>
-          <li><span class="when">Every hour</span><div><b>We check your site is up</b><span>If your website stops loading, we get an alert the same day.</span></div></li>
-          <li><span class="when">Every week</span><div><b>We review your account</b><span>Each Monday we check your enquiry routes still work, and we scan where you show on Google Maps across 49 points in your area.</span></div></li>
-          <li><span class="when">When you message</span><div><b>A person replies</b><span>Within 2 working days, for questions and updates to your site.</span></div></li>
-          <li><span class="when">Before payment three</span><div><b>We go through your results with you</b><span>A call to look at your real enquiries together before your third payment.</span></div></li>
+          <li><span class="when">Week one</span><div><b>We build and connect it all</b><span>Website, Google profile, quote forms, business number and your app. Our target is 7 days from when your details and access are in, and it goes live once you have approved the preview.</span></div></li>
+          <li><span class="when">Every 5 minutes</span><div><b>The app checks for new activity</b><span>Turn on notifications and a new enquiry, missed call or customer reply alerts your phone.</span></div></li>
+          <li><span class="when">Every hour</span><div><b>We check your website loads</b><span>If it fails twice in a row, our team gets an alert.</span></div></li>
+          <li><span class="when">Every week</span><div><b>We look for enquiries going quiet</b><span>We check your website form and messages are still bringing enquiries in, and flag any that go quiet or start failing. Where we track your Google Maps position, we scan that too.</span></div></li>
+          <li><span class="when">When you message</span><div><b>A person replies</b><span>We aim to reply within 2 working days, and we confirm the timing of any change to your website.</span></div></li>
+          <li><span class="when">Before payment three</span><div><b>We go through your results with you</b><span>After your second payment we aim to arrange a call to look at your real enquiries together.</span></div></li>
         </ul>
-        <p class="radar"><b>Service Leads Radar.</b> Every 30 minutes our own radar checks official UK public registers: planning applications, food hygiene ratings, public maintenance tenders, house sales and flood alerts. Our team uses it to spot local opportunities for clients. It is tracking <b data-live="radar">thousands of</b> open signals right now.</p>
+        <p class="radar"><b>Service Leads Radar.</b> Every 30 minutes our own radar checks public UK data: planning applications, house sales, public maintenance tenders and more. It is tracking <b data-live="radar">thousands of</b> records right now, and our team can use it to look for work in a client's area.</p>
       </div>
     </div>
     <div class="dfy">
       <div>
         <h3>Want us to run the marketing too?</h3>
-        <p>Done For You is £297 a month. You get everything in Business-in-a-Box, and we do the regular work for you:</p>
-        <ul class="dfy__list"><li>Posts about your jobs on Google and social media, three a week, with the month's plan sent to you first</li><li>Ongoing SEO work on your website</li><li>A review push, so your Google reviews keep growing</li><li>Texts to past customers when it goes quiet</li><li>Invoicing and payment chasing set up and managed</li><li>A short monthly update on what we did and what came in</li></ul>
+        <p>Done For You is £297 a month. You get everything in Business-in-a-Box, and every month we do the regular work for you:</p>
+        <ul class="dfy__list"><li>Posts about your jobs on Google and social media. On Google we plan three a week once we have access, and you see the month's plan first</li><li>Ongoing SEO work on your website</li><li>A review push, where we ask your customers for honest Google reviews</li><li>Texts to past customers when it goes quiet</li><li>Invoicing and payment chasing set up and managed</li><li>A short monthly update on what we did and what came in</li></ul>
       </div>
       <figure class="dfy__shot"><img src="/assets/img/app/work-log.webp" width="720" height="1032" alt="The What we've done for you log on the demo account: a job posted to the Google profile, quote form and call buttons checked, a new service page built, two Google reviews replied to and two towns added." loading="lazy" decoding="async"><figcaption class="note cap">From the demo account: the log of work done that month.</figcaption></figure>
     </div>
@@ -619,10 +616,11 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
     </div>
     <ul class="terms">
       <li><b>No minimum term</b><span>Cancel anytime by email before your next payment date.</span></li>
-      <li><b>30-day money-back guarantee</b><span>Not happy in the first 30 days? We refund your plan payments. A refunded account does not get the website files or a domain transfer, and the site comes down.</span></li>
-      <li><b>The website becomes yours</b><span>After 3 full monthly payments with nothing owed and no refund. Ask and we send the files within 14 days, and a domain we bought for you transfers free if you ask within 30 days of leaving.</span></li>
-      <li><b>Cards and leaflets included</b><span>Starter business cards and leaflets once your second monthly payment clears.</span></li>
-      <li><b>Calls and texts are extra</b><span>Calls and texts on your business number are charged on top at provider rates. Paid ads are a separate service.</span></li>
+      <li><b>30-day money-back guarantee</b><span>Tell us within 30 days of your first payment and we refund your plan payments, apart from third-party usage and registrar fees. A refunded account does not get the website files or a domain transfer, and the site comes down.</span></li>
+      <li><b>The website becomes yours</b><span>After 3 full monthly payments with no undisputed arrears and no refund. Ask and we send the files within 14 days, and a domain we bought for you transfers free if you ask within 30 days of leaving.</span></li>
+      <li><b>Cards and leaflets included</b><span>One starter pack of business cards and leaflets once your second monthly payment clears.</span></li>
+      <li><b>Calls and texts are extra</b><span>Calls and texts on your business number are charged on top at provider rates. Paid ads are a separate service. We explain any other provider costs before you start.</span></li>
+      <li class="terms__more"><a class="link" href="https://uktradeleads.com/terms/">Read the full terms</a></li>
     </ul>
   </div>
 </section>
@@ -631,24 +629,24 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   <div class="wrap">
     <div class="band__head"><h2 id="included-h">Everything in Business-in-a-Box</h2><p>The 15 parts of the £197 a month plan, built and connected for you. Open a group to see what is in it.</p></div>
     <div class="included">
-      <div class="included__col"><details class="inc" open><summary><span>Get found<small>Look established before you pick up the phone.</small></span></summary><div class="details__body"><ul><li><b>Your website</b><span>A 20 to 30 page website with logo and branding, built around your trade and the towns you cover, with your real job photos and the genuine badges you hold.</span></li><li><b>Local SEO and Google profile</b><span>Your website's local SEO and your Google Business Profile set up around your trade and area.</span></li></ul></div></details><details class="inc"><summary><span>Capture enquiries<small>Give missed callers a way back in.</small></span></summary><div class="details__body"><ul><li><b>Quote forms for your trade</b><span>Forms that ask what the job is, where it is and how to reach the customer, before you ring back.</span></li><li><b>One inbox</b><span>Texts, emails and website enquiries together in the app instead of spread across your phone.</span></li><li><b>A business phone number</b><span>A separate UK mobile number for work calls and texts, run from your own phone.</span></li><li><b>Missed-call text-back</b><span>Miss a call on a job and the caller gets a text with your quote form, so they can leave the details.</span></li><li><b>Automatic follow-up</b><span>Messages that keep an enquiry moving while you are on the tools, so callbacks do not slip.</span></li></ul></div></details></div>
-      <div class="included__col"><details class="inc"><summary><span>Keep jobs moving<small>Know who needs a reply, a quote or a date.</small></span></summary><div class="details__body"><ul><li><b>Customer records</b><span>Contact details, messages, quotes, jobs and follow-ups kept together, so you know the customer before you call.</span></li><li><b>Job pipeline</b><span>Every enquiry tracked from first contact to quoted, booked and done, with the next step clear.</span></li><li><b>Diary and reminders</b><span>Reminders for quotes to chase, jobs coming up and customers to ring.</span></li><li><b>Phone alerts</b><span>New enquiries, customer replies and waiting tasks sent to your phone.</span></li></ul></div></details><details class="inc"><summary><span>Look professional<small>Reply from a proper business address.</small></span></summary><div class="details__body"><ul><li><b>Business email</b><span>An address on your own domain, such as info@yourbusiness.co.uk, set up for you with a simple mail app for your phone.</span></li></ul></div></details><details class="inc"><summary><span>Build your reputation<small>Finish the job and keep the customer coming back.</small></span></summary><div class="details__body"><ul><li><b>Google review requests</b><span>Ask customers for an honest Google review after a job. Every customer gets the same chance to leave a public review, with a private route for concerns.</span></li><li><b>Review replies</b><span>Switch on automatic replies to 4 and 5 star Google reviews in wording you agree. Lower ratings are held for you to answer yourself.</span></li><li><b>Starter business cards and leaflets</b><span>Included once your second monthly payment clears, with QR codes to your website or review page.</span></li></ul></div></details></div>
+      <div class="included__col"><details class="inc" open><summary><span>Get found<small>Look established before you pick up the phone.</small></span></summary><div class="details__body"><ul><li><b>Your website</b><span>A 20 to 30 page website with logo and branding, built around your trade and the towns you cover, with your real job photos and the genuine badges you hold.</span></li><li><b>Local SEO and Google profile</b><span>Your website's local SEO and your Google Business Profile set up around your trade and area.</span></li><li><b>Business email</b><span>We help set up an address on your own domain, such as info@yourbusiness.co.uk, and connect it to the rest of your system. If a mailbox has a cost, we tell you first.</span></li></ul></div></details><details class="inc"><summary><span>Capture enquiries<small>Give missed callers a way back in.</small></span></summary><div class="details__body"><ul><li><b>Quote forms for your trade</b><span>Forms that ask what the job is, where it is and how to reach the customer, before you ring back.</span></li><li><b>One inbox</b><span>Texts, emails and website enquiries together in the app instead of spread across your phone.</span></li><li><b>A business phone number</b><span>A dedicated business number for work calls and texts, run from your own phone.</span></li><li><b>Missed-call text-back</b><span>Miss a call on a job and the caller gets a text with your quote form, so they can leave the details.</span></li><li><b>Automatic follow-up</b><span>Messages that keep an enquiry moving while you are on the tools, so callbacks do not slip.</span></li></ul></div></details></div>
+      <div class="included__col"><details class="inc"><summary><span>Keep jobs moving<small>Know who needs a reply, a quote or a date.</small></span></summary><div class="details__body"><ul><li><b>Customer records</b><span>Contact details, messages, quotes, jobs and follow-ups kept together, so you know the customer before you call.</span></li><li><b>Job pipeline</b><span>Track each enquiry from first contact to quoted, booked and done, with the next step clear.</span></li><li><b>Diary and reminders</b><span>Reminders for quotes to chase, jobs coming up and customers to ring.</span></li><li><b>Phone alerts</b><span>Turn on notifications and new enquiries, customer replies and task reminders come to your phone.</span></li></ul></div></details><details class="inc"><summary><span>Build your reputation<small>Finish the job and keep the customer coming back.</small></span></summary><div class="details__body"><ul><li><b>Google review requests</b><span>Ask customers for an honest Google review after a job. Every customer gets the same chance to leave a public review, with a private route for concerns.</span></li><li><b>Review replies</b><span>Automatic replies to new 4 and 5 star Google reviews, in wording you agree. It stays off until you switch it on and needs your Google profile connected. Lower ratings are left for you to answer.</span></li><li><b>Starter business cards and leaflets</b><span>One starter pack, included once your second monthly payment clears, with a QR code to your feedback and review page.</span></li></ul></div></details></div>
     </div>
   </div>
 </section>
 
 <section class="band band--paper band--join" id="answers" aria-labelledby="answers-h">
   <div class="wrap">
-    <div class="band__head"><h2 id="answers-h">Straight answers</h2><p>What most trades ask us on the first call.</p></div>
+    <div class="band__head"><h2 id="answers-h">Straight answers</h2><p>What trades ask us on the first call.</p></div>
     <div class="faq">
-      <details><summary>What if I try it and it's not for me?</summary><div class="details__body"><p>There is no minimum term. Cancel anytime by email before your next payment date.</p><p>Tell us within 30 days of your first payment and we refund your plan payments. A refunded account does not get the website files or a domain transfer, and the site comes down when the refund goes through.</p></div></details>
-      <details><summary>What do you do after the website is live?</summary><div class="details__body"><p>On Business-in-a-Box we check your site is up every hour, check your enquiry routes every Monday, scan your Google Maps positions each week, reply to you within 2 working days and go through your results with you before your third payment.</p><p>If you also want regular posting, ongoing SEO, a review push, past-customer texts and invoicing done for you, that is Done For You at £297 a month.</p></div></details>
-      <details><summary>I'm on the tools all day. Is the app hard to use?</summary><div class="details__body"><p>No. We build and connect it for you. Enquiries, missed calls, quotes and review requests sit on one screen and you reply with a tap. If you can send a text, you can use it.</p><p>The demo is open, so try it on your phone before we speak.</p></div></details>
-      <details><summary>Do I keep the website if I leave?</summary><div class="details__body"><p>Yes, once you have made 3 full monthly payments with nothing owed and no refund. Ask and we send you the files within 14 days, and a domain we bought for you transfers free if you ask within 30 days of leaving.</p><p>If you leave before 3 payments, the site goes offline. Your own text, photos and logo are always yours. The app, automations and business number stop when the service ends.</p></div></details>
-      <details><summary>How quickly will it bring in enquiries?</summary><div class="details__body"><p>Your website and enquiry capture go live when the build is done. Our target is 7 days from when your details and access are ready.</p><p>Reviews usually build over weeks and Google visibility over months. We do not promise a set number of jobs or a Google ranking, and paid ads are a separate service.</p></div></details>
-      <details><summary>I already have a website. Can you work with that?</summary><div class="details__body"><p>Yes. We build a new site around your trade and the areas you cover. You check it on a private link first, then we point your domain at it. Your own text, photos and logo stay yours.</p></div></details>
+      <details><summary>What if I try it and it's not for me?</summary><div class="details__body"><p>There is no minimum term. Cancel anytime by email before your next payment date.</p><p>Tell us within 30 days of your first payment and we refund your plan payments, apart from third-party usage and registrar fees. A refunded account does not get the website files or a domain transfer, and the site comes down when the refund goes through.</p></div></details>
+      <details><summary>Who will I be dealing with?</summary><div class="details__body"><p>Jack Schofield runs UK Trade Leads from London, and Richard looks after clients day to day. Message us from the app, by text or by email. We aim to reply within 2 working days.</p></div></details>
+      <details><summary>What do you do after the website is live?</summary><div class="details__body"><p>On Business-in-a-Box we check your website loads every hour, and each week we look for enquiry forms and messages that have gone quiet or started failing. We aim to reply to you within 2 working days, and to go through your results with you on a call before your third payment.</p><p>If you also want regular posting, ongoing SEO, a review push, past-customer texts and invoicing done for you, that is Done For You at £297 a month.</p></div></details>
+      <details><summary>I'm on the tools all day. Is the app hard to use?</summary><div class="details__body"><p>No. We build and connect it for you. Enquiries and missed calls come into the app and you reply with a tap. Quotes and review requests are one screen away. If you can send a text, you can use it.</p><p>The demo is open, so try it on your phone before we speak.</p></div></details>
+      <details><summary>Do I keep the website if I leave?</summary><div class="details__body"><p>Yes, once you have made 3 full monthly payments with no undisputed arrears and no refund. Ask and we send you the files within 14 days, and a domain we bought for you transfers free if you ask within 30 days of leaving.</p><p>On the monthly plan, if you leave before then, the site goes offline when your service ends. Your own text, photos and logo are always yours. The app, automations and business number stop when the service ends.</p></div></details>
+      <details><summary>How quickly will it bring in enquiries?</summary><div class="details__body"><p>Our target is to build it in 7 days from when your details and access are ready. Your website and quote forms go live once you have approved the preview and your domain points at it.</p><p>Reviews and Google visibility take time to build. We do not promise a set number of jobs or a Google ranking, and paid ads are a separate service.</p></div></details>
+      <details><summary>I already have a website. Can you work with that?</summary><div class="details__body"><p>Yes. We build a new site around your trade and the areas you cover. You check it on a private link first, and once you are happy we point your domain at it. Your own text, photos and logo stay yours.</p></div></details>
       <details><summary>What do you need from me?</summary><div class="details__body"><p>One short form: your trade, the areas you cover, your logo and a few real job photos. If you have a domain or a Google Business Profile, we will ask for access. Then we do the setup.</p></div></details>
-      <details><summary>Who will I be dealing with?</summary><div class="details__body"><p>Jack Schofield runs UK Trade Leads from London, and Richard looks after clients day to day. Your named contact is in the app with a message button, and a person replies within 2 working days.</p></div></details>
     </div>
   </div>
 </section>
@@ -662,7 +660,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   <a class="btn btn--primary" href="https://uktradeleads.com/book-a-call" data-cta="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a quick call</a>
   <a class="btn btn--ghost" href="sms:+447897037404" data-cta="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>Text Jack on 07897 037404</a>
 </div>
-    <p class="close__alt">Or call free on <strong><a href="tel:+448085022740">0808 502 2740</a></strong>, or email <strong><a href="mailto:jack@uktradeleads.com">jack@uktradeleads.com</a></strong>.</p>
+    <p class="close__alt">Or call free on <strong><a href="tel:+448085022740">0808 502 2740</a></strong> or email <strong><a href="mailto:jack@uktradeleads.com">jack@uktradeleads.com</a></strong></p>
   </div>
 </section>
 </main>
@@ -680,7 +678,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <li><a href="https://uktradeleads.com/terms/">Terms</a></li>
         <li><a href="https://uktradeleads.com/privacy-policy/">Privacy</a></li>
       </ul>
-      <p>Figures on this page were checked on 9 December 2026. App screens show our demo account.</p>
+      <p>Client results checked on 9 December 2026. Websites checked on 10 December 2026. App screens show our demo account.</p>
     </div>
   </div>
 </footer>
@@ -692,19 +690,6 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
 <script>(function () {
   document.documentElement.classList.add("js");
-
-  // Trade filter for the website gallery. Without JS every site shows.
-  var chips = document.querySelectorAll(".chip[data-filter]");
-  var sites = document.querySelectorAll(".site-li");
-  var list = document.getElementById("sites-list");
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      var f = chip.getAttribute("data-filter");
-      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-      sites.forEach(function (li) { li.hidden = f !== "all" && li.getAttribute("data-group") !== f; });
-      if (list) list.scrollLeft = 0;
-    });
-  });
 
   if ("IntersectionObserver" in window) {
     // Mark the section in view on the jump links.
@@ -724,7 +709,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
     }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
 
-    // Phone action bar: show it once the hero buttons are off screen, hide it again beside the closing buttons.
+    // Phone action bar: it stays away while the hero, the price buttons or the closing buttons are on screen.
     var bar = document.querySelector(".bar");
     var seen = {};
     var watch = new IntersectionObserver(function (entries) {
@@ -732,7 +717,16 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
       var any = Object.keys(seen).some(function (k) { return seen[k]; });
       if (bar) bar.classList.toggle("is-on", !any);
     });
-    document.querySelectorAll(".hero__cta, .close__cta").forEach(function (el) { watch.observe(el); });
+    document.querySelectorAll(".hero, .price__cta, .close__cta").forEach(function (el) { watch.observe(el); });
+
+    // Keep the page's bottom space equal to the bar's real height, so it never covers the focused item
+    // when text is enlarged.
+    if (bar && "ResizeObserver" in window) {
+      new ResizeObserver(function () {
+        var h = bar.offsetHeight;
+        document.documentElement.style.setProperty("--bar-h", (h || 0) + "px");
+      }).observe(bar);
+    }
   } else {
     var b = document.querySelector(".bar");
     if (b) b.classList.add("is-on");

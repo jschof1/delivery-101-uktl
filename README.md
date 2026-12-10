@@ -23,8 +23,9 @@ Whatever is on `main` is the live page. To undo a release, roll back to the prev
 
 - **Price and terms match the pricing page.** This page sells Business-in-a-Box at £197 a month. Done For You (£297) is only described as the step up. The launch bundle stays on the pricing page.
 - **Result cards are anonymous** (trade only) until the client has agreed in writing to be named.
-- **The gallery shows current clients only.** Do not add a site whose trade matches a result card one-to-one, or the card stops being anonymous. `check.mjs` fails the build if that happens.
-- **Reviews are quoted as written** on the UK Trade Leads Google profile, with the reviewer's first name.
+- **The gallery shows current clients only**, as examples of site design, with no results beside a name. The business behind a result card is never in the gallery: keep it on the private held-names list (below) until its written consent is recorded, and keep the line in the results intro that says the two do not overlap. `check.mjs` enforces both.
+- **Only promise what every £197 client gets.** Reply times and the results call are targets ("we aim to"). If a feature needs switching on or connecting (quote chasing, review replies, phone alerts), say so.
+- **Reviews are excerpts** from the UK Trade Leads Google profile, with the reviewer's first name. Leave out a review that names a business we cannot cite.
 - **Every number has a checked date.** Refresh them within 14 days (`recheckBy` in `content.mjs`); the checker warns when it is overdue.
 - **No promises of jobs, leads or rankings**, no urgency lines, and no labels such as "illustrative".
 - App screens come from the demo account at <https://portal-demo.uktradeleads.com> and are described that way.

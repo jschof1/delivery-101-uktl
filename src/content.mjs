@@ -4,13 +4,14 @@
 // Rules for anything on this page (see README.md):
 // - Terms and prices must match uktradeleads.com/pricing. This page sells Business-in-a-Box (£197 a month).
 // - Result cards stay anonymous (trade only) until the client has agreed in writing to be named.
-// - The gallery only shows current clients. Leave out any site whose trade matches an anonymous result card
-//   one-to-one, or the card stops being anonymous.
-// - Every number carries the date it was checked. Re-check before `proofChecked + 14 days`.
+// - The gallery shows current clients' site designs only, with no results beside a name.
+//   A business behind a result card is never in the gallery, and the page says so.
+// - Only promise what every £197 client gets. If something needs switching on or connecting, say so.
+// - Every number carries the dates it covers. Re-check before `recheckBy`.
 // - **bold** is the only markup allowed in strings.
 
-export const proofChecked = "9 December 2026"; // Numbers: billing, enquiry and Google records.
-export const sitesChecked = "10 December 2026"; // Gallery sites opened and confirmed live.
+export const proofChecked = "9 December 2026"; // Client results: billing, enquiry and Google records.
+export const sitesChecked = "10 December 2026"; // Websites opened and confirmed live.
 export const recheckBy = "2026-12-23";
 
 const contact = {
@@ -23,6 +24,7 @@ const contact = {
   legalName: "Jack Schofield trading as UK Trade Leads and Aspect Studio",
   address: "Pioneer Center, London, England, SE15 2EE",
   googleProfile: "https://www.google.com/maps?cid=1074840485644830459",
+  termsUrl: "https://uktradeleads.com/terms/",
 };
 
 export const content = {
@@ -42,7 +44,7 @@ export const content = {
   hero: {
     h1a: "Your trade website and phone app.",
     h1b: "Built for you. Checked every week.",
-    sub: "We build your website, set up your Google profile, text back missed calls and put every enquiry in one app on your phone. See the live sites, try the app and read the terms.",
+    sub: "We build your website, set up your Google profile, text back missed calls and put your website enquiries, calls and texts in one app on your phone.",
     price: "**£197 a month.** No setup fee. No minimum term.",
     ticks: ["30-day money-back guarantee", "7-day build target", "Cancel anytime by email"],
     site: {
@@ -58,12 +60,12 @@ export const content = {
 
   strip: {
     label: "UK Trade Leads in numbers",
-    note: `Counted on ${proofChecked} from our billing, enquiry and Google records.`,
+    note: `Counted on 9 and ${sitesChecked} from our billing, enquiry and Google records.`,
     items: [
       { n: "55", l: "websites we built that are live today", href: "#websites" },
-      { n: "70", l: "confirmed enquiries logged for current clients in the last 30 days", href: "#results" },
-      { n: "38", l: "more Google reviews across 13 client profiles in 27 days", href: "#results" },
-      { n: "14", l: "trades and services, across 8 UK regions", href: "#websites" },
+      { n: "25", l: "trades and services, across 10 UK regions", href: "#websites" },
+      { n: "70", l: "confirmed enquiries for current clients, 9 Nov to 9 Dec", href: "#results" },
+      { n: "38", l: "more Google reviews on 13 client profiles, 10 Nov to 7 Dec", href: "#results" },
     ],
   },
 
@@ -83,82 +85,82 @@ export const content = {
     intro: "Every business here is a current client. Tap one to open the real site in a new tab.",
     note: `12 of the 55 sites we have built that are live today. Checked on ${sitesChecked}.`,
     items: [
-      { id: "ar-roofing", name: "A.R Roofing", trade: "Roofing", area: "Leeds & Yorkshire", group: "Building & roofing", url: "https://arroofingltd.co.uk/" },
-      { id: "premier-heating", name: "Premier Heating", trade: "Boilers & heating", area: "Salford & Manchester", group: "Plumbing & heating", url: "https://premierheatingmanchester.co.uk/" },
-      { id: "kingsway-paving", name: "Kingsway Paving", trade: "Paving & landscaping", area: "Telford & Shropshire", group: "Outdoor & specialist", url: "https://kwpaving.co.uk/" },
-      { id: "iq-plumbing", name: "IQ Plumbing", trade: "Plumbing", area: "South London", group: "Plumbing & heating", url: "https://iqplumbing.co.uk/" },
-      { id: "ba-construction", name: "B & A Construction", trade: "Extensions & renovations", area: "Thatcham & Newbury", group: "Building & roofing", url: "https://baconstructionltd.com/" },
-      { id: "total-wraps", name: "Total Wraps", trade: "Kitchen wrapping", area: "Glasgow", group: "Outdoor & specialist", url: "https://total-wraps.com/" },
-      { id: "gastech", name: "Gastech", trade: "Heating & plumbing", area: "Westcliff-on-Sea, Essex", group: "Plumbing & heating", url: "https://gastechessex.co.uk/" },
-      { id: "rs-concept-build", name: "RS Concept Build", trade: "Extensions & lofts", area: "St Albans & Hertfordshire", group: "Building & roofing", url: "https://rsconceptbuild.co.uk/" },
-      { id: "mucina-external-works", name: "Mucina External Works", trade: "Wall insulation & rendering", area: "South London, Surrey & Kent", group: "Outdoor & specialist", url: "https://mucinaexternalworks.co.uk/" },
-      { id: "ultimate-painters", name: "Ultimate Painters and Renovations", trade: "Renovations & decorating", area: "London", group: "Building & roofing", url: "https://ultimatepaintersrenovations.co.uk/" },
-      { id: "neatify", name: "Neatify", trade: "Carpet & sofa cleaning", area: "Liverpool", group: "Outdoor & specialist", url: "https://neatifycarpetandsofa.co.uk/" },
-      { id: "all-aspects-home", name: "All Aspects Home Improvements", trade: "Kitchens & home improvements", area: "Manchester", group: "Building & roofing", url: "https://allaspectshomeimprovement.co.uk/" },
+      { id: "kingsway-paving", name: "Kingsway Paving", trade: "Paving & landscaping", area: "Telford & Shropshire", url: "https://kwpaving.co.uk/" },
+      { id: "gastech", name: "Gastech", trade: "Heating & plumbing", area: "Westcliff-on-Sea, Essex", url: "https://gastechessex.co.uk/" },
+      { id: "ba-construction", name: "B & A Construction", trade: "Extensions & renovations", area: "Thatcham & Newbury", url: "https://baconstructionltd.com/" },
+      { id: "all-aspects-roofing", name: "All Aspects Roofing", trade: "Roofing", area: "Kent, Surrey & London", url: "https://allaspectsroofingspecialists.com/" },
+      { id: "total-wraps", name: "Total Wraps", trade: "Kitchen wrapping", area: "Glasgow", url: "https://total-wraps.com/" },
+      { id: "rs-concept-build", name: "RS Concept Build", trade: "Extensions & lofts", area: "St Albans & Hertfordshire", url: "https://rsconceptbuild.co.uk/" },
+      { id: "ar-roofing", name: "A.R Roofing", trade: "Roofing", area: "Leeds & Yorkshire", url: "https://arroofingltd.co.uk/" },
+      { id: "kar-klinik", name: "Kar Klinik", trade: "MOTs, servicing & repairs", area: "South East London", url: "https://karklinik.com/" },
+      { id: "mucina-external-works", name: "Mucina External Works", trade: "Wall insulation & rendering", area: "South London, Surrey & Kent", url: "https://mucinaexternalworks.co.uk/" },
+      { id: "ultimate-painters", name: "Ultimate Painters and Renovations", trade: "Renovations & decorating", area: "London", url: "https://ultimatepaintersrenovations.co.uk/" },
+      { id: "neatify", name: "Neatify", trade: "Carpet & sofa cleaning", area: "Liverpool", url: "https://neatifycarpetandsofa.co.uk/" },
+      { id: "all-aspects-home", name: "All Aspects Home Improvements", trade: "Kitchens & home improvements", area: "Manchester", url: "https://allaspectshomeimprovement.co.uk/" },
     ],
   },
 
   results: {
-    h2: "What it is doing for clients right now",
-    intro: "Four current clients, measured from Google Search Console, website analytics, Google Maps scans and logged enquiries. We keep them anonymous until a client agrees in writing to be named.",
+    h2: "Recent results for current clients",
+    // check.mjs looks for `separate` in the intro whenever a card's trade also appears in the gallery.
+    separate: "none of them in the gallery above",
+    intro: "Four current clients, none of them in the gallery above. We keep results anonymous until a client agrees in writing to be named.",
     note: `Checked on ${proofChecked}. Results vary by trade, area, reviews and how fast you reply. We do not promise a set number of jobs or a Google ranking.`,
     items: [
       {
         trade: "Plumbing",
         figure: "20",
         label: "confirmed enquiries in 30 days",
-        more: "The same business gained 22 more five-star Google reviews in 27 days.",
+        more: "9 Nov to 9 Dec. The same business gained 22 more five-star Google reviews between 10 Nov and 7 Dec.",
       },
       {
         trade: "Damp proofing",
         figure: "+55.6%",
         label: "more clicks from Google search in 28 days",
-        more: "With 22 taps on the website's phone number and 16 enquiries sent through the site in the same 28 days.",
+        more: "Against the 28 days before. Over a separate 28 days the website logged 22 taps on its phone number and 16 enquiry forms sent.",
       },
       {
         trade: "Pest control",
         figure: "38 of 49",
-        label: "points across their area where they show in Google Maps' top 10",
-        more: "Scanned for the search \"pest control\". Clicks from Google search rose 31.8% in 28 days.",
+        label: "points in their area where they show in Google Maps' top 10",
+        more: "Scanned on 3 December for the search \"pest control\". Clicks from Google search rose 31.8% against the 28 days before.",
       },
       {
         trade: "Heating",
         figure: "14",
         label: "confirmed enquiries in 30 days",
-        more: "In October the owner told us enquiries were turning into jobs.",
+        more: "9 Nov to 9 Dec. Forms, calls and messages, each matched to a real contact.",
       },
     ],
     method: {
       q: "How we count these",
       a: [
-        "**Confirmed enquiries** are forms, calls and messages matched to a real person, counted once per person, over 30 days.",
-        "**Search clicks** come from Google Search Console and compare the latest 28 days with the 28 days before.",
-        "**Phone taps and website enquiries** come from the site's own analytics over 28 days. A tap on the phone number is not the same as a completed call.",
-        "**Maps positions** come from a scan of 49 points spread across the client's area.",
-        "**Review counts** compare the same Google profiles on two dates.",
+        "The figures come from Google Search Console, website analytics, Google Maps scans and our enquiry records.",
+        "**Confirmed enquiries** are forms, calls, messages and logged leads matched to a real contact, counted once per contact for each business, from 9 November to 9 December.",
+        "**Search clicks** come from Google Search Console and compare 9 November to 6 December with the 28 days before.",
+        "**Phone taps and forms** come from the website's own analytics, 11 November to 8 December. A tap on the phone number is not the same as a completed call.",
+        "**Maps positions** come from a scan of 49 points spread across the client's area on 3 December.",
+        "**Review counts** are the net change on the same Google profiles between 10 November and 7 December.",
+        "**Websites live today** counts every site we have built that still loads on its own domain, for current and past clients. Trades and regions are counted across those sites.",
       ],
     },
   },
 
-  // Public reviews on the UK Trade Leads Google profile, quoted as written there.
+  // Excerpts from public reviews on the UK Trade Leads Google profile, with the reviewer's first name.
   reviews: {
     h2: "What clients say on Google",
     rating: "5.0",
-    count: "from 3 reviews",
+    count: "on Google, from 3 reviews",
     link: "Read them on Google",
-    note: `Read on ${proofChecked}. Quoted as written on our Google profile.`,
+    note: `Excerpts from reviews on our Google profile, read on ${proofChecked}.`,
     items: [
       {
         quote: "Such an amazing company, not the like corporates, honest, family run and open, always there to help and will highly recommend especially for traders. Thanks Rich and Jack.",
-        name: "The Secret Chords of David",
-      },
-      {
-        quote: "Jack has been responsive, patient and collaborative throughout, and he has been willing to take feedback on board and keep refining the work until we get to the right outcome.",
-        name: "Pedro N.",
+        name: "David",
       },
       {
         quote: "Ive been using Jack's services for my company and its been great. Highly recommend",
-        name: "Fouad B.",
+        name: "Fouad",
       },
     ],
   },
@@ -176,13 +178,13 @@ export const content = {
       {
         img: "lead",
         title: "Reply while you're on site",
-        text: "A website enquiry arrives with the job details and gets an automatic first reply in your name. Call, book a visit or send a quote from the same screen.",
+        text: "A website enquiry arrives with the job details, and the first reply we set up goes out in your name. Call, book a visit or write a quote from the same screen.",
         alt: "An enquiry from a customer with no hot water, the automatic first reply sent in the business name, and buttons to call, book a visit, quote or mark the job done.",
       },
       {
         img: "autopilot",
         title: "Quiet quotes get chased",
-        text: "When a quote goes quiet, the customer gets a nudge on day 2, 5 and 10, in your name. You see the wording first and can stop any text.",
+        text: "Switch on quote chasing and a quote that goes quiet gets a nudge on day 2, 5 and 10, in your name. You see the wording first and can stop any text.",
         alt: "Follow-ups on autopilot: quote chasing switched on, with the next texts lined up and a cancel button beside each one.",
       },
       {
@@ -194,7 +196,7 @@ export const content = {
       {
         img: "results-enquiries",
         title: "See what came in",
-        text: "Enquiries, website visitors, how fast you reply and what has been paid, in one place.",
+        text: "Enquiries, website visitors and how fast you reply, in one place.",
         alt: "Results screen on the demo account: 17 enquiries, 1,284 website visitors, an 11 minute typical reply time and a chart of enquiries each week.",
       },
     ],
@@ -205,27 +207,27 @@ export const content = {
 
   after: {
     h2: "We don't build it and disappear",
-    intro: "The build is week one. After that we keep checking your site, your enquiry routes and your account, and you can see what we have done in the app.",
+    intro: "Building it is the start. After launch we keep checking your website and whether enquiries are still coming through, and you can message us from the app.",
     shot: {
       img: "service",
       alt: "Your service screen on the demo account: a named contact, Richard, with message and call buttons, the next check-in date and a list including Is everything working, Your requests and What we've done for you.",
-      caption: "From the demo account. Your named contact, your next check-in and a log of what we have done.",
+      caption: "From our demo account, which has every feature switched on: your contact, the next check-in and a log of work done.",
     },
     rows: [
-      { when: "Week one", title: "We build and connect it all", text: "Website, Google profile, quote forms, business number and your app, once your details and access are in. Our target is 7 days." },
-      { when: "Every 5 minutes", title: "The app checks for you", text: "A new enquiry, missed call or customer reply sends an alert to your phone." },
-      { when: "Every hour", title: "We check your site is up", text: "If your website stops loading, we get an alert the same day." },
-      { when: "Every week", title: "We review your account", text: "Each Monday we check your enquiry routes still work, and we scan where you show on Google Maps across 49 points in your area." },
-      { when: "When you message", title: "A person replies", text: "Within 2 working days, for questions and updates to your site." },
-      { when: "Before payment three", title: "We go through your results with you", text: "A call to look at your real enquiries together before your third payment." },
+      { when: "Week one", title: "We build and connect it all", text: "Website, Google profile, quote forms, business number and your app. Our target is 7 days from when your details and access are in, and it goes live once you have approved the preview." },
+      { when: "Every 5 minutes", title: "The app checks for new activity", text: "Turn on notifications and a new enquiry, missed call or customer reply alerts your phone." },
+      { when: "Every hour", title: "We check your website loads", text: "If it fails twice in a row, our team gets an alert." },
+      { when: "Every week", title: "We look for enquiries going quiet", text: "We check your website form and messages are still bringing enquiries in, and flag any that go quiet or start failing. Where we track your Google Maps position, we scan that too." },
+      { when: "When you message", title: "A person replies", text: "We aim to reply within 2 working days, and we confirm the timing of any change to your website." },
+      { when: "Before payment three", title: "We go through your results with you", text: "After your second payment we aim to arrange a call to look at your real enquiries together." },
     ],
     dfy: {
       h3: "Want us to run the marketing too?",
-      intro: "Done For You is £297 a month. You get everything in Business-in-a-Box, and we do the regular work for you:",
+      intro: "Done For You is £297 a month. You get everything in Business-in-a-Box, and every month we do the regular work for you:",
       items: [
-        "Posts about your jobs on Google and social media, three a week, with the month's plan sent to you first",
+        "Posts about your jobs on Google and social media. On Google we plan three a week once we have access, and you see the month's plan first",
         "Ongoing SEO work on your website",
-        "A review push, so your Google reviews keep growing",
+        "A review push, where we ask your customers for honest Google reviews",
         "Texts to past customers when it goes quiet",
         "Invoicing and payment chasing set up and managed",
         "A short monthly update on what we did and what came in",
@@ -236,8 +238,8 @@ export const content = {
     },
     radar: {
       title: "Service Leads Radar.",
-      text: "Every 30 minutes our own radar checks official UK public registers: planning applications, food hygiene ratings, public maintenance tenders, house sales and flood alerts. Our team uses it to spot local opportunities for clients. It is tracking {radar} open signals right now.",
-      // Shown until the live count loads from radar.uktradeleads.com (19,789 when checked on 10 December 2026).
+      text: "Every 30 minutes our own radar checks public UK data: planning applications, house sales, public maintenance tenders and more. It is tracking {radar} records right now, and our team can use it to look for work in a client's area.",
+      // Shown until the live count loads from radar.uktradeleads.com (22,681 when checked on 10 December 2026).
       fallback: "thousands of",
     },
   },
@@ -250,11 +252,12 @@ export const content = {
     stepup: "Done For You, where we run the marketing as well, is £297 a month.",
     terms: [
       { title: "No minimum term", text: "Cancel anytime by email before your next payment date." },
-      { title: "30-day money-back guarantee", text: "Not happy in the first 30 days? We refund your plan payments. A refunded account does not get the website files or a domain transfer, and the site comes down." },
-      { title: "The website becomes yours", text: "After 3 full monthly payments with nothing owed and no refund. Ask and we send the files within 14 days, and a domain we bought for you transfers free if you ask within 30 days of leaving." },
-      { title: "Cards and leaflets included", text: "Starter business cards and leaflets once your second monthly payment clears." },
-      { title: "Calls and texts are extra", text: "Calls and texts on your business number are charged on top at provider rates. Paid ads are a separate service." },
+      { title: "30-day money-back guarantee", text: "Tell us within 30 days of your first payment and we refund your plan payments, apart from third-party usage and registrar fees. A refunded account does not get the website files or a domain transfer, and the site comes down." },
+      { title: "The website becomes yours", text: "After 3 full monthly payments with no undisputed arrears and no refund. Ask and we send the files within 14 days, and a domain we bought for you transfers free if you ask within 30 days of leaving." },
+      { title: "Cards and leaflets included", text: "One starter pack of business cards and leaflets once your second monthly payment clears." },
+      { title: "Calls and texts are extra", text: "Calls and texts on your business number are charged on top at provider rates. Paid ads are a separate service. We explain any other provider costs before you start." },
     ],
+    termsLink: "Read the full terms",
   },
 
   included: {
@@ -268,6 +271,7 @@ export const content = {
         items: [
           { title: "Your website", text: "A 20 to 30 page website with logo and branding, built around your trade and the towns you cover, with your real job photos and the genuine badges you hold." },
           { title: "Local SEO and Google profile", text: "Your website's local SEO and your Google Business Profile set up around your trade and area." },
+          { title: "Business email", text: "We help set up an address on your own domain, such as info@yourbusiness.co.uk, and connect it to the rest of your system. If a mailbox has a cost, we tell you first." },
         ],
       },
       {
@@ -276,7 +280,7 @@ export const content = {
         items: [
           { title: "Quote forms for your trade", text: "Forms that ask what the job is, where it is and how to reach the customer, before you ring back." },
           { title: "One inbox", text: "Texts, emails and website enquiries together in the app instead of spread across your phone." },
-          { title: "A business phone number", text: "A separate UK mobile number for work calls and texts, run from your own phone." },
+          { title: "A business phone number", text: "A dedicated business number for work calls and texts, run from your own phone." },
           { title: "Missed-call text-back", text: "Miss a call on a job and the caller gets a text with your quote form, so they can leave the details." },
           { title: "Automatic follow-up", text: "Messages that keep an enquiry moving while you are on the tools, so callbacks do not slip." },
         ],
@@ -286,16 +290,9 @@ export const content = {
         benefit: "Know who needs a reply, a quote or a date.",
         items: [
           { title: "Customer records", text: "Contact details, messages, quotes, jobs and follow-ups kept together, so you know the customer before you call." },
-          { title: "Job pipeline", text: "Every enquiry tracked from first contact to quoted, booked and done, with the next step clear." },
+          { title: "Job pipeline", text: "Track each enquiry from first contact to quoted, booked and done, with the next step clear." },
           { title: "Diary and reminders", text: "Reminders for quotes to chase, jobs coming up and customers to ring." },
-          { title: "Phone alerts", text: "New enquiries, customer replies and waiting tasks sent to your phone." },
-        ],
-      },
-      {
-        title: "Look professional",
-        benefit: "Reply from a proper business address.",
-        items: [
-          { title: "Business email", text: "An address on your own domain, such as info@yourbusiness.co.uk, set up for you with a simple mail app for your phone." },
+          { title: "Phone alerts", text: "Turn on notifications and new enquiries, customer replies and task reminders come to your phone." },
         ],
       },
       {
@@ -303,8 +300,8 @@ export const content = {
         benefit: "Finish the job and keep the customer coming back.",
         items: [
           { title: "Google review requests", text: "Ask customers for an honest Google review after a job. Every customer gets the same chance to leave a public review, with a private route for concerns." },
-          { title: "Review replies", text: "Switch on automatic replies to 4 and 5 star Google reviews in wording you agree. Lower ratings are held for you to answer yourself." },
-          { title: "Starter business cards and leaflets", text: "Included once your second monthly payment clears, with QR codes to your website or review page." },
+          { title: "Review replies", text: "Automatic replies to new 4 and 5 star Google reviews, in wording you agree. It stays off until you switch it on and needs your Google profile connected. Lower ratings are left for you to answer." },
+          { title: "Starter business cards and leaflets", text: "One starter pack, included once your second monthly payment clears, with a QR code to your feedback and review page." },
         ],
       },
     ],
@@ -312,47 +309,53 @@ export const content = {
 
   faq: {
     h2: "Straight answers",
-    intro: "What most trades ask us on the first call.",
+    intro: "What trades ask us on the first call.",
     items: [
       {
         q: "What if I try it and it's not for me?",
         a: [
           "There is no minimum term. Cancel anytime by email before your next payment date.",
-          "Tell us within 30 days of your first payment and we refund your plan payments. A refunded account does not get the website files or a domain transfer, and the site comes down when the refund goes through.",
+          "Tell us within 30 days of your first payment and we refund your plan payments, apart from third-party usage and registrar fees. A refunded account does not get the website files or a domain transfer, and the site comes down when the refund goes through.",
+        ],
+      },
+      {
+        q: "Who will I be dealing with?",
+        a: [
+          "Jack Schofield runs UK Trade Leads from London, and Richard looks after clients day to day. Message us from the app, by text or by email. We aim to reply within 2 working days.",
         ],
       },
       {
         q: "What do you do after the website is live?",
         a: [
-          "On Business-in-a-Box we check your site is up every hour, check your enquiry routes every Monday, scan your Google Maps positions each week, reply to you within 2 working days and go through your results with you before your third payment.",
+          "On Business-in-a-Box we check your website loads every hour, and each week we look for enquiry forms and messages that have gone quiet or started failing. We aim to reply to you within 2 working days, and to go through your results with you on a call before your third payment.",
           "If you also want regular posting, ongoing SEO, a review push, past-customer texts and invoicing done for you, that is Done For You at £297 a month.",
         ],
       },
       {
         q: "I'm on the tools all day. Is the app hard to use?",
         a: [
-          "No. We build and connect it for you. Enquiries, missed calls, quotes and review requests sit on one screen and you reply with a tap. If you can send a text, you can use it.",
+          "No. We build and connect it for you. Enquiries and missed calls come into the app and you reply with a tap. Quotes and review requests are one screen away. If you can send a text, you can use it.",
           "The demo is open, so try it on your phone before we speak.",
         ],
       },
       {
         q: "Do I keep the website if I leave?",
         a: [
-          "Yes, once you have made 3 full monthly payments with nothing owed and no refund. Ask and we send you the files within 14 days, and a domain we bought for you transfers free if you ask within 30 days of leaving.",
-          "If you leave before 3 payments, the site goes offline. Your own text, photos and logo are always yours. The app, automations and business number stop when the service ends.",
+          "Yes, once you have made 3 full monthly payments with no undisputed arrears and no refund. Ask and we send you the files within 14 days, and a domain we bought for you transfers free if you ask within 30 days of leaving.",
+          "On the monthly plan, if you leave before then, the site goes offline when your service ends. Your own text, photos and logo are always yours. The app, automations and business number stop when the service ends.",
         ],
       },
       {
         q: "How quickly will it bring in enquiries?",
         a: [
-          "Your website and enquiry capture go live when the build is done. Our target is 7 days from when your details and access are ready.",
-          "Reviews usually build over weeks and Google visibility over months. We do not promise a set number of jobs or a Google ranking, and paid ads are a separate service.",
+          "Our target is to build it in 7 days from when your details and access are ready. Your website and quote forms go live once you have approved the preview and your domain points at it.",
+          "Reviews and Google visibility take time to build. We do not promise a set number of jobs or a Google ranking, and paid ads are a separate service.",
         ],
       },
       {
         q: "I already have a website. Can you work with that?",
         a: [
-          "Yes. We build a new site around your trade and the areas you cover. You check it on a private link first, then we point your domain at it. Your own text, photos and logo stay yours.",
+          "Yes. We build a new site around your trade and the areas you cover. You check it on a private link first, and once you are happy we point your domain at it. Your own text, photos and logo stay yours.",
         ],
       },
       {
@@ -361,22 +364,16 @@ export const content = {
           "One short form: your trade, the areas you cover, your logo and a few real job photos. If you have a domain or a Google Business Profile, we will ask for access. Then we do the setup.",
         ],
       },
-      {
-        q: "Who will I be dealing with?",
-        a: [
-          "Jack Schofield runs UK Trade Leads from London, and Richard looks after clients day to day. Your named contact is in the app with a message button, and a person replies within 2 working days.",
-        ],
-      },
     ],
   },
 
   close: {
     h2: "Talk it through with Jack",
     text: "Fifteen minutes on the phone. Tell us your trade and area, and we will show you what we would build.",
-    alt: `Or call free on **${contact.phone}**, or email **${contact.email}**.`,
+    alt: `Or call free on **${contact.phone}** or email **${contact.email}**`,
   },
 
   foot: {
-    note: `Figures on this page were checked on ${proofChecked}. App screens show our demo account.`,
+    note: `Client results checked on ${proofChecked}. Websites checked on ${sitesChecked}. App screens show our demo account.`,
   },
 };
