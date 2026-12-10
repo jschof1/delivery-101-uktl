@@ -208,11 +208,14 @@ strong, b { font-weight: 700; }
 /* Results */
 .results { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .result { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 20px; display: flex; flex-direction: column; }
-.result__trade { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
-.result__trade::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--good); flex: none; }
+.result__trade { font-weight: 700; font-size: 0.95rem; display: flex; align-items: flex-start; gap: 8px; }
+.result__trade::before { content: ""; width: 9px; height: 9px; margin-top: 0.48em; border-radius: 50%; background: var(--good); flex: none; }
 .result__n { font-family: var(--font-display); font-weight: 700; font-size: min(clamp(3rem, 9vw, 3.8rem), 26vw); line-height: 0.95; color: var(--yellow); margin-top: 16px; }
 .result__l { margin-top: 8px; font-weight: 600; line-height: 1.35; }
 .result__more { margin-top: 12px; font-size: 0.93rem; color: #cfd5d1; line-height: 1.5; }
+.result__said { margin-top: 14px; padding-left: 12px; border-left: 3px solid var(--yellow); font-size: 0.95rem; line-height: 1.5; }
+.result__said footer { margin-top: 4px; font-size: 0.86rem; color: var(--muted); }
+.result__site { display: block; align-self: flex-start; max-width: 100%; min-height: 44px; margin-top: auto; padding: 14px 0 4px; font-size: 0.86rem; font-weight: 600; text-decoration-color: var(--yellow); overflow-wrap: anywhere; }
 .method { margin-top: 22px; }
 
 /* Disclosure */
@@ -240,7 +243,21 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .quote blockquote { font-size: 1.04rem; line-height: 1.55; }
 .quote__by { margin-top: auto; font-size: 0.92rem; color: var(--muted); }
 .quote__by b { color: var(--paper); display: block; font-size: 1rem; }
-.said__rate { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.said__rate { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.quotes--google { margin-top: 6px; }
+
+/* Jack's video. A poster and a play button until it is tapped, so nothing loads from the video host before then. */
+.vid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.vid .band__head { margin-bottom: 18px; }
+.vsl { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #1d2a2b; border-radius: 10px; overflow: hidden; background: var(--ink); box-shadow: 0 14px 34px rgba(16, 24, 25, 0.16); }
+.vsl img { width: 100%; height: 100%; object-fit: cover; }
+iframe.vsl { border: 1px solid #1d2a2b; }
+.vsl__play { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px 8px 14px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-weight: 700; line-height: 1.15; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.vsl__play svg { width: 22px; height: 22px; flex: none; }
+.vsl__play small { display: block; font-size: 0.8rem; font-weight: 600; }
+.vsl:hover .vsl__play { background: #ffd23d; }
+.vid__cap { margin-top: 12px; }
+@media (min-width: 900px) { .vid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; } .vid .band__head { margin-bottom: 0; } }
 @media (min-width: 900px) { .quotes { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; margin-inline: 0; padding: 0; } .said__rate { margin-top: 16px; } }
 
 /* Google review pill, as on uktradeleads.com. The link is 44px tall; the pill inside it is smaller. */
@@ -420,20 +437,25 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   </div>
 </section>
 
-<section class="logos" aria-label="Businesses we work with" data-logos>
-  <div class="logos__win" tabindex="0" role="group" aria-label="12 logos. Scroll sideways to see them all.">
-    <div class="logos__track" style="--logos-time: 72s">
+<section class="logos" aria-label="Businesses we have built websites for" data-logos>
+  <div class="logos__win" tabindex="0" role="group" aria-label="17 logos. Scroll sideways to see them all.">
+    <div class="logos__track" style="--logos-time: 102s">
       <ul class="logos__set" role="list">
         <li><img src="/assets/img/logos/kingsway-paving.webp" width="108" height="43" alt="Kingsway Paving logo" loading="lazy" decoding="async"></li>
         <li><img src="/assets/img/logos/gastech.webp" width="126" height="37" alt="Gastech logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/iq-plumbing.webp" width="126" height="36" alt="IQ Plumbing logo" loading="lazy" decoding="async"></li>
         <li><img src="/assets/img/logos/ba-construction.webp" width="122" height="38" alt="B &amp; A Construction logo" loading="lazy" decoding="async"></li>
         <li><img src="/assets/img/logos/all-aspects-roofing.webp" width="156" height="29" alt="All Aspects Roofing logo" loading="lazy" decoding="async"></li>
+        <li class="logos__mark"><img src="/assets/img/logos/true-damp.webp" width="23" height="44" alt="True Damp Specialists logo" loading="lazy" decoding="async"><span aria-hidden="true">True Damp Specialists</span></li>
         <li><img src="/assets/img/logos/total-wraps.webp" width="155" height="30" alt="Total Wraps logo" loading="lazy" decoding="async"></li>
         <li><img src="/assets/img/logos/rs-concept-build.webp" width="90" height="44" alt="RS Concept Build logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/premier-heating.webp" width="91" height="44" alt="Premier Heating logo" loading="lazy" decoding="async"></li>
         <li><img src="/assets/img/logos/ar-roofing.webp" width="78" height="44" alt="A.R Roofing logo" loading="lazy" decoding="async"></li>
         <li><img src="/assets/img/logos/kar-klinik.webp" width="105" height="44" alt="Kar Klinik logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/spray-innovations.webp" width="82" height="44" alt="Spray Innovations logo" loading="lazy" decoding="async"></li>
         <li class="logos__mark"><img src="/assets/img/logos/mucina-external-works.webp" width="64" height="44" alt="Mucina External Works logo" loading="lazy" decoding="async"><span aria-hidden="true">Mucina External Works</span></li>
         <li><img src="/assets/img/logos/ultimate-painters.webp" width="68" height="44" alt="Ultimate Painters and Renovations logo" loading="lazy" decoding="async"></li>
+        <li><img src="/assets/img/logos/aphex-heating.webp" width="114" height="40" alt="Aphex Heating logo" loading="lazy" decoding="async"></li>
         <li><img src="/assets/img/logos/neatify.webp" width="97" height="44" alt="Neatify logo" loading="lazy" decoding="async"></li>
         <li><img src="/assets/img/logos/all-aspects-home.webp" width="168" height="24" alt="All Aspects Home Improvements logo" loading="lazy" decoding="async"></li>
       </ul>
@@ -456,13 +478,13 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
 <nav class="jump" aria-label="On this page">
   <div class="wrap jump__in">
-    <a href="#websites">Websites</a><a href="#results">Results</a><a href="#reviews">Reviews</a><a href="#app">The app</a><a href="#after">After launch</a><a href="#price">Price</a><a href="#included">What's included</a><a href="#answers">Questions</a>
+    <a href="#websites">Websites</a><a href="#results">Results</a><a href="#reviews">Reviews</a><a href="#video">Video</a><a href="#app">The app</a><a href="#after">After launch</a><a href="#price">Price</a><a href="#included">What's included</a><a href="#answers">Questions</a>
   </div>
 </nav>
 
 <section class="band band--paper" id="websites" aria-labelledby="websites-h">
   <div class="wrap">
-    <div class="band__head"><h2 id="websites-h">Live websites we built for trades</h2><p>Every business here is a current client. Tap one to open the real site in a new tab.</p></div>
+    <div class="band__head"><h2 id="websites-h">Live websites we built for trades</h2><p>Real businesses, each on its own domain. Tap one to open the site in a new tab.</p></div>
     <ul class="sites" id="sites-list">
       <li class="site-li"><a class="site" href="https://kwpaving.co.uk/" target="_blank" rel="noopener">
         
@@ -482,6 +504,16 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 </div>
         <span class="site__name">Gastech</span>
         <span class="site__trade">Heating &amp; plumbing, Westcliff-on-Sea, Essex</span>
+        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
+      </a></li>
+      <li class="site-li"><a class="site" href="https://iqplumbing.co.uk/" target="_blank" rel="noopener">
+        
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">iqplumbing.co.uk</span></div>
+  <img src="/assets/img/sites/iq-plumbing-800.webp" srcset="/assets/img/sites/iq-plumbing-480.webp 480w, /assets/img/sites/iq-plumbing-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the IQ Plumbing website" loading="lazy" decoding="async">
+</div>
+        <span class="site__name">IQ Plumbing</span>
+        <span class="site__trade">Plumbing, South London</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
       <li class="site-li"><a class="site" href="https://baconstructionltd.com/" target="_blank" rel="noopener">
@@ -504,6 +536,16 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <span class="site__trade">Roofing, Kent, Surrey &amp; London</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
+      <li class="site-li"><a class="site" href="https://truedampspecialists.co.uk/" target="_blank" rel="noopener">
+        
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">truedampspecialists.co.uk</span></div>
+  <img src="/assets/img/sites/true-damp-800.webp" srcset="/assets/img/sites/true-damp-480.webp 480w, /assets/img/sites/true-damp-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the True Damp Specialists website" loading="lazy" decoding="async">
+</div>
+        <span class="site__name">True Damp Specialists</span>
+        <span class="site__trade">Damp surveys, London &amp; Home Counties</span>
+        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
+      </a></li>
       <li class="site-li"><a class="site" href="https://total-wraps.com/" target="_blank" rel="noopener">
         
 <div class="browser">
@@ -522,6 +564,16 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 </div>
         <span class="site__name">RS Concept Build</span>
         <span class="site__trade">Extensions &amp; lofts, St Albans &amp; Hertfordshire</span>
+        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
+      </a></li>
+      <li class="site-li"><a class="site" href="https://premierheatingmanchester.co.uk/" target="_blank" rel="noopener">
+        
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">premierheatingmanchester.co.uk</span></div>
+  <img src="/assets/img/sites/premier-heating-800.webp" srcset="/assets/img/sites/premier-heating-480.webp 480w, /assets/img/sites/premier-heating-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the Premier Heating website" loading="lazy" decoding="async">
+</div>
+        <span class="site__name">Premier Heating</span>
+        <span class="site__trade">Boilers &amp; heating, Salford &amp; Manchester</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
       <li class="site-li"><a class="site" href="https://arroofingltd.co.uk/" target="_blank" rel="noopener">
@@ -544,6 +596,16 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <span class="site__trade">MOTs, servicing &amp; repairs, South East London</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
+      <li class="site-li"><a class="site" href="https://sprayinnovations.co.uk/" target="_blank" rel="noopener">
+        
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">sprayinnovations.co.uk</span></div>
+  <img src="/assets/img/sites/spray-innovations-800.webp" srcset="/assets/img/sites/spray-innovations-480.webp 480w, /assets/img/sites/spray-innovations-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the Spray Innovations website" loading="lazy" decoding="async">
+</div>
+        <span class="site__name">Spray Innovations</span>
+        <span class="site__trade">Spray painting, Epsom &amp; Surrey</span>
+        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
+      </a></li>
       <li class="site-li"><a class="site" href="https://mucinaexternalworks.co.uk/" target="_blank" rel="noopener">
         
 <div class="browser">
@@ -562,6 +624,16 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 </div>
         <span class="site__name">Ultimate Painters and Renovations</span>
         <span class="site__trade">Renovations &amp; decorating, London</span>
+        <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
+      </a></li>
+      <li class="site-li"><a class="site" href="https://aphexheating.com/" target="_blank" rel="noopener">
+        
+<div class="browser">
+  <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">aphexheating.com</span></div>
+  <img src="/assets/img/sites/aphex-heating-800.webp" srcset="/assets/img/sites/aphex-heating-480.webp 480w, /assets/img/sites/aphex-heating-800.webp 800w" sizes="(min-width: 700px) 340px, 80vw" width="800" height="500" alt="Home page of the Aphex Heating website" loading="lazy" decoding="async">
+</div>
+        <span class="site__name">Aphex Heating</span>
+        <span class="site__trade">Boilers &amp; heating, St Albans</span>
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
       <li class="site-li"><a class="site" href="https://neatifycarpetandsofa.co.uk/" target="_blank" rel="noopener">
@@ -585,18 +657,18 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <span class="site__open">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="vh"> (opens in a new tab)</span></span>
       </a></li>
     </ul>
-    <p class="note band__foot">12 of the 55 sites we have built that are live today. Checked on 10 December 2026.</p>
+    <p class="note band__foot">17 of the 55 sites we have built that are live today. Checked on 10 December 2026.</p>
   </div>
 </section>
 
 <section class="band" id="results" aria-labelledby="results-h">
   <div class="wrap">
-    <div class="band__head"><h2 id="results-h">Recent results for current clients</h2><p>Four current clients, none of them in the gallery above. We keep results anonymous until a client agrees in writing to be named.</p></div>
+    <div class="band__head"><h2 id="results-h">Recent results for current clients</h2><p>Three clients agreed to be named. The fourth we keep anonymous.</p></div>
     <ul class="results">
-      <li class="result"><span class="result__trade">Plumbing</span><span class="result__n">20</span><span class="result__l">confirmed enquiries in 30 days</span><span class="result__more">9 Nov to 9 Dec. The same business gained 22 more five-star Google reviews between 10 Nov and 7 Dec.</span></li>
-      <li class="result"><span class="result__trade">Damp proofing</span><span class="result__n">+55.6%</span><span class="result__l">more clicks from Google search in 28 days</span><span class="result__more">9 Nov to 6 Dec, against the 28 days before. From 11 Nov to 8 Dec the website logged 22 taps on its phone number and 16 enquiry forms accepted.</span></li>
+      <li class="result"><span class="result__trade">Fouad at IQ Plumbing, South London</span><span class="result__n">20</span><span class="result__l">confirmed enquiries in 30 days</span><span class="result__more">9 Nov to 9 Dec. IQ Plumbing also gained 22 more five-star Google reviews between 10 Nov and 7 Dec.</span><a class="link result__site" href="https://iqplumbing.co.uk/" target="_blank" rel="noopener">iqplumbing.co.uk<span class="vh"> (opens in a new tab)</span></a></li>
+      <li class="result"><span class="result__trade">Rob at True Damp Specialists</span><span class="result__n">+55.6%</span><span class="result__l">more clicks from Google search in 28 days</span><span class="result__more">9 Nov to 6 Dec, against the 28 days before. From 11 Nov to 8 Dec the website logged 22 taps on its phone number and 16 enquiry forms accepted.</span><blockquote class="result__said"><p>I'm really pleased with how the website is developing and the direction we're taking.</p><footer>Rob, December 2026</footer></blockquote><a class="link result__site" href="https://truedampspecialists.co.uk/" target="_blank" rel="noopener">truedampspecialists.co.uk<span class="vh"> (opens in a new tab)</span></a></li>
       <li class="result"><span class="result__trade">Pest control</span><span class="result__n">38 of 49</span><span class="result__l">points in their area where they show in Google Maps' top 10</span><span class="result__more">Scanned on 3 December for the search &quot;pest control&quot;. Clicks from Google search rose 31.8% from 9 Nov to 6 Dec, against the 28 days before.</span></li>
-      <li class="result"><span class="result__trade">Heating</span><span class="result__n">14</span><span class="result__l">confirmed enquiries in 30 days</span><span class="result__more">9 Nov to 9 Dec. Forms, calls and messages, each matched to a real contact.</span></li>
+      <li class="result"><span class="result__trade">Gareth at Premier Heating, Manchester</span><span class="result__n">14</span><span class="result__l">confirmed enquiries in 30 days</span><span class="result__more">9 Nov to 9 Dec. Forms, calls and messages, each matched to a real contact.</span><blockquote class="result__said"><p>I've had a few jobs come through that I've converted so that's good.</p><footer>Gareth, October 2026</footer></blockquote><a class="link result__site" href="https://premierheatingmanchester.co.uk/" target="_blank" rel="noopener">premierheatingmanchester.co.uk<span class="vh"> (opens in a new tab)</span></a></li>
     </ul>
     <div class="method">
       <details><summary>How we count these</summary><div class="details__body"><p>The figures come from Google Search Console, website analytics, Google Maps scans and our enquiry records.</p><p><strong>Confirmed enquiries</strong> are forms, calls, messages and logged leads matched to a real contact, counted once per contact for each business, from 9 November to 9 December.</p><p><strong>Search clicks</strong> come from Google Search Console and compare 9 November to 6 December with the 28 days before.</p><p><strong>Phone taps and forms</strong> come from the website's own analytics, 11 November to 8 December. A tap on the phone number is not the same as a completed call.</p><p><strong>Maps positions</strong> come from a scan of 49 points spread across the client's area on 3 December.</p><p><strong>Review counts</strong> are the net change on the same Google profiles between 10 November and 7 December.</p><p><strong>Websites live today</strong> counts every site we have built that still loads on its own domain, for current and past clients. Trades and regions are counted across those sites.</p></div></details>
@@ -618,6 +690,24 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
         <li class="quote"><blockquote><p>I didn't even have to touch a computer. They set everything up, showed me how to use the app on my phone and that was pretty much it.</p></blockquote><p class="quote__by"><b>Keith</b> Chimney Sweep</p></li>
       </ul>
       <p class="said__rate"><a class="gpill" href="https://www.google.com/maps?cid=1074840485644830459" target="_blank" rel="noopener"><span class="gpill__in"><svg class="gpill__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.4 9.4 0 0 1-4.08 6.17v5.13h6.61c3.87-3.56 6.08-8.8 6.08-14.8Z"/><path fill="#34A853" d="M24 44c5.5 0 10.11-1.82 13.48-4.94l-6.61-5.13c-1.83 1.23-4.17 1.97-6.87 1.97-5.31 0-9.82-3.58-11.43-8.4H5.74v5.29A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.57 27.5a12 12 0 0 1 0-7V15.2H5.74a20 20 0 0 0 0 17.59l6.83-5.29Z"/><path fill="#EA4335" d="M24 12.1c3 0 5.69 1.03 7.81 3.05l5.86-5.86C34.1 5.96 29.5 4 24 4A20 20 0 0 0 5.74 15.21l6.83 5.29C14.18 15.68 18.69 12.1 24 12.1Z"/></svg><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span><span>5/5 on Google</span></span><span class="vh"> reviews (opens in a new tab)</span></a><span class="note">from 3 reviews, read on 9 December 2026</span></p>
+      <ul class="quotes quotes--google" role="list" tabindex="0" aria-label="Our Google reviews">
+        <li class="quote"><blockquote><p>Such an amazing company, not the like corporates, honest, family run and open, always there to help and will highly recommend especially for traders. Thanks Rich and Jack.</p></blockquote><p class="quote__by"><b>David</b> Google review</p></li>
+        <li class="quote"><blockquote><p>Jack has been responsive, patient and collaborative throughout, and he has been willing to take feedback on board and keep refining the work until we get to the right outcome.</p></blockquote><p class="quote__by"><b>Pedro</b> Google review</p></li>
+        <li class="quote"><blockquote><p>Ive been using Jack's services for my company and its been great. Highly recommend</p></blockquote><p class="quote__by"><b>Fouad</b> Google review</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band band--paper" id="video" aria-labelledby="video-h">
+  <div class="wrap vid">
+    <div class="band__head"><h2 id="video-h">Jack talks you through it</h2><p>A short walkthrough of the main moving parts: instant replies, missed calls, reviews and follow-up.</p></div>
+    <div class="vid__frame">
+      <a class="vsl" href="https://fast.wistia.net/embed/iframe/0fwrc4v07b" target="_blank" rel="noopener" data-vsl="0fwrc4v07b" data-title="UK Trade Leads explainer video">
+        <img src="/assets/img/vsl-poster-960.webp" srcset="/assets/img/vsl-poster-640.webp 640w, /assets/img/vsl-poster-960.webp 960w" sizes="(min-width: 900px) 600px, 92vw" width="960" height="540" alt="Jack Schofield of UK Trade Leads talking to camera" loading="lazy" decoding="async">
+        <span class="vsl__play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z"/></svg><span>Play the video<span class="vh">, </span><small>4 min 27 s</small></span><span class="vh"> (opens in a new tab)</span></span>
+      </a>
+      <p class="note vid__cap">From November 2025, so it quotes the price at the time, £297 a month. The plan on this page is <strong>£197 a month</strong>.</p>
     </div>
   </div>
 </section>
@@ -904,12 +994,35 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
     }, { rootMargin: "200px 0px" }).observe(strip);
   }
 
-  // The quotes scroll sideways on small screens, so the row is a keyboard stop. Drop the stop when it all fits.
-  var quotes = document.querySelector(".quotes");
-  if (quotes && "ResizeObserver" in window) {
-    new ResizeObserver(function () {
-      if (quotes.scrollWidth > quotes.clientWidth + 1) quotes.setAttribute("tabindex", "0"); else quotes.removeAttribute("tabindex");
-    }).observe(quotes);
+  // The quote rows scroll sideways on small screens, so each is a keyboard stop. Drop the stop when it all fits.
+  if ("ResizeObserver" in window) {
+    [].forEach.call(document.querySelectorAll(".quotes"), function (row) {
+      new ResizeObserver(function () {
+        if (row.scrollWidth > row.clientWidth + 1) row.setAttribute("tabindex", "0"); else row.removeAttribute("tabindex");
+      }).observe(row);
+    });
+  }
+
+  // Jack's video plays in place when tapped. Without this script the link opens the player in a new tab.
+  var vsl = document.querySelector("[data-vsl]");
+  if (vsl) {
+    var hint = vsl.querySelector(".vh");
+    if (hint) hint.parentNode.removeChild(hint);
+    vsl.removeAttribute("target");
+    vsl.setAttribute("role", "button");
+    var playVideo = function (e) {
+      e.preventDefault();
+      var frame = document.createElement("iframe");
+      frame.className = "vsl";
+      frame.src = "https://fast.wistia.net/embed/iframe/" + vsl.getAttribute("data-vsl") + "?autoPlay=true";
+      frame.title = vsl.getAttribute("data-title");
+      frame.allow = "autoplay; fullscreen";
+      frame.setAttribute("allowfullscreen", "");
+      vsl.parentNode.replaceChild(frame, vsl);
+      frame.focus();
+    };
+    vsl.addEventListener("click", playVideo);
+    vsl.addEventListener("keydown", function (e) { if (e.key === " ") playVideo(e); });
   }
 
   // Live count from the public Service Leads Radar status. The built figure stays if this fails.

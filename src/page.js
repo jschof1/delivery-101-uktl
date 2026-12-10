@@ -139,12 +139,35 @@
     }, { rootMargin: "200px 0px" }).observe(strip);
   }
 
-  // The quotes scroll sideways on small screens, so the row is a keyboard stop. Drop the stop when it all fits.
-  var quotes = document.querySelector(".quotes");
-  if (quotes && "ResizeObserver" in window) {
-    new ResizeObserver(function () {
-      if (quotes.scrollWidth > quotes.clientWidth + 1) quotes.setAttribute("tabindex", "0"); else quotes.removeAttribute("tabindex");
-    }).observe(quotes);
+  // The quote rows scroll sideways on small screens, so each is a keyboard stop. Drop the stop when it all fits.
+  if ("ResizeObserver" in window) {
+    [].forEach.call(document.querySelectorAll(".quotes"), function (row) {
+      new ResizeObserver(function () {
+        if (row.scrollWidth > row.clientWidth + 1) row.setAttribute("tabindex", "0"); else row.removeAttribute("tabindex");
+      }).observe(row);
+    });
+  }
+
+  // Jack's video plays in place when tapped. Without this script the link opens the player in a new tab.
+  var vsl = document.querySelector("[data-vsl]");
+  if (vsl) {
+    var hint = vsl.querySelector(".vh");
+    if (hint) hint.parentNode.removeChild(hint);
+    vsl.removeAttribute("target");
+    vsl.setAttribute("role", "button");
+    var playVideo = function (e) {
+      e.preventDefault();
+      var frame = document.createElement("iframe");
+      frame.className = "vsl";
+      frame.src = "https://fast.wistia.net/embed/iframe/" + vsl.getAttribute("data-vsl") + "?autoPlay=true";
+      frame.title = vsl.getAttribute("data-title");
+      frame.allow = "autoplay; fullscreen";
+      frame.setAttribute("allowfullscreen", "");
+      vsl.parentNode.replaceChild(frame, vsl);
+      frame.focus();
+    };
+    vsl.addEventListener("click", playVideo);
+    vsl.addEventListener("keydown", function (e) { if (e.key === " ") playVideo(e); });
   }
 
   // Live count from the public Service Leads Radar status. The built figure stays if this fails.

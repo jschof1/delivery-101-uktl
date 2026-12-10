@@ -3,9 +3,10 @@
 //
 // Rules for anything on this page (see README.md):
 // - Terms and prices must match uktradeleads.com/pricing. This page sells Business-in-a-Box (£197 a month).
-// - Result cards stay anonymous (trade only) until the client has agreed in writing to be named.
-// - The gallery shows current clients' site designs only, with no results beside a name.
-//   A business behind a result card is never in the gallery, and the page says so.
+// - A result card names the client only when their consent is recorded in Work OS (10 December 2026: Fouad,
+//   Gareth and Rob, by phone, as reported by Jack). Any other result card stays anonymous, trade only, and
+//   its business stays out of the gallery and the logo line.
+// - The gallery shows sites we built: current clients, plus two past builds Jack chose to keep.
 // - Only promise what every £197 client gets. If something needs switching on or connecting, say so.
 // - Every number carries the dates it covers. Re-check before `recheckBy`.
 // - **bold** is the only markup allowed in strings.
@@ -73,6 +74,7 @@ export const content = {
     { id: "websites", label: "Websites" },
     { id: "results", label: "Results" },
     { id: "reviews", label: "Reviews" },
+    { id: "video", label: "Video" },
     { id: "app", label: "The app" },
     { id: "after", label: "After launch" },
     { id: "price", label: "Price" },
@@ -82,19 +84,24 @@ export const content = {
 
   sites: {
     h2: "Live websites we built for trades",
-    intro: "Every business here is a current client. Tap one to open the real site in a new tab.",
-    note: `12 of the 55 sites we have built that are live today. Checked on ${sitesChecked}.`,
+    intro: "Real businesses, each on its own domain. Tap one to open the site in a new tab.",
+    note: `17 of the 55 sites we have built that are live today. Checked on ${sitesChecked}.`,
     items: [
       { id: "kingsway-paving", name: "Kingsway Paving", trade: "Paving & landscaping", area: "Telford & Shropshire", url: "https://kwpaving.co.uk/" },
       { id: "gastech", name: "Gastech", trade: "Heating & plumbing", area: "Westcliff-on-Sea, Essex", url: "https://gastechessex.co.uk/" },
+      { id: "iq-plumbing", name: "IQ Plumbing", trade: "Plumbing", area: "South London", url: "https://iqplumbing.co.uk/" },
       { id: "ba-construction", name: "B & A Construction", trade: "Extensions & renovations", area: "Thatcham & Newbury", url: "https://baconstructionltd.com/" },
       { id: "all-aspects-roofing", name: "All Aspects Roofing", trade: "Roofing", area: "Kent, Surrey & London", url: "https://allaspectsroofingspecialists.com/" },
+      { id: "true-damp", name: "True Damp Specialists", trade: "Damp surveys", area: "London & Home Counties", url: "https://truedampspecialists.co.uk/" },
       { id: "total-wraps", name: "Total Wraps", trade: "Kitchen wrapping", area: "Glasgow", url: "https://total-wraps.com/" },
       { id: "rs-concept-build", name: "RS Concept Build", trade: "Extensions & lofts", area: "St Albans & Hertfordshire", url: "https://rsconceptbuild.co.uk/" },
+      { id: "premier-heating", name: "Premier Heating", trade: "Boilers & heating", area: "Salford & Manchester", url: "https://premierheatingmanchester.co.uk/" },
       { id: "ar-roofing", name: "A.R Roofing", trade: "Roofing", area: "Leeds & Yorkshire", url: "https://arroofingltd.co.uk/" },
       { id: "kar-klinik", name: "Kar Klinik", trade: "MOTs, servicing & repairs", area: "South East London", url: "https://karklinik.com/" },
+      { id: "spray-innovations", name: "Spray Innovations", trade: "Spray painting", area: "Epsom & Surrey", url: "https://sprayinnovations.co.uk/" },
       { id: "mucina-external-works", name: "Mucina External Works", trade: "Wall insulation & rendering", area: "South London, Surrey & Kent", url: "https://mucinaexternalworks.co.uk/" },
       { id: "ultimate-painters", name: "Ultimate Painters and Renovations", trade: "Renovations & decorating", area: "London", url: "https://ultimatepaintersrenovations.co.uk/" },
+      { id: "aphex-heating", name: "Aphex Heating", trade: "Boilers & heating", area: "St Albans", url: "https://aphexheating.com/" },
       { id: "neatify", name: "Neatify", trade: "Carpet & sofa cleaning", area: "Liverpool", url: "https://neatifycarpetandsofa.co.uk/" },
       { id: "all-aspects-home", name: "All Aspects Home Improvements", trade: "Kitchens & home improvements", area: "Manchester", url: "https://allaspectshomeimprovement.co.uk/" },
     ],
@@ -102,22 +109,30 @@ export const content = {
 
   results: {
     h2: "Recent results for current clients",
-    // check.mjs looks for `separate` in the intro whenever a card's trade also appears in the gallery.
-    separate: "none of them in the gallery above",
-    intro: "Four current clients, none of them in the gallery above. We keep results anonymous until a client agrees in writing to be named.",
+    intro: "Three clients agreed to be named. The fourth we keep anonymous.",
     note: `Checked on ${proofChecked}. Results vary by trade, area, reviews and how fast you reply. We do not promise a set number of jobs or a Google ranking.`,
+    // `who` names the client and needs their consent recorded in Work OS first. A card without `who` is
+    // anonymous: check.mjs keeps its trade out of the gallery. Quotes are the client's own words from the
+    // dated message in the proof pack, trimmed but never reworded.
     items: [
       {
         trade: "Plumbing",
+        who: "Fouad at IQ Plumbing",
+        where: "South London",
+        url: "https://iqplumbing.co.uk/",
         figure: "20",
         label: "confirmed enquiries in 30 days",
-        more: "9 Nov to 9 Dec. The same business gained 22 more five-star Google reviews between 10 Nov and 7 Dec.",
+        more: "9 Nov to 9 Dec. IQ Plumbing also gained 22 more five-star Google reviews between 10 Nov and 7 Dec.",
       },
       {
-        trade: "Damp proofing",
+        trade: "Damp surveys",
+        who: "Rob at True Damp Specialists",
+        url: "https://truedampspecialists.co.uk/",
         figure: "+55.6%",
         label: "more clicks from Google search in 28 days",
         more: "9 Nov to 6 Dec, against the 28 days before. From 11 Nov to 8 Dec the website logged 22 taps on its phone number and 16 enquiry forms accepted.",
+        quote: "I'm really pleased with how the website is developing and the direction we're taking.",
+        quoteBy: "Rob, December 2026",
       },
       {
         trade: "Pest control",
@@ -127,9 +142,14 @@ export const content = {
       },
       {
         trade: "Heating",
+        who: "Gareth at Premier Heating",
+        where: "Manchester",
+        url: "https://premierheatingmanchester.co.uk/",
         figure: "14",
         label: "confirmed enquiries in 30 days",
         more: "9 Nov to 9 Dec. Forms, calls and messages, each matched to a real contact.",
+        quote: "I've had a few jobs come through that I've converted so that's good.",
+        quoteBy: "Gareth, October 2026",
       },
     ],
     method: {
@@ -147,17 +167,20 @@ export const content = {
   },
 
   // Our own Google profile: the rating and a link, so a lead can read the reviews at the source.
-  // Add an excerpt to `items` ({ quote, name: first name }) only when Jack has cleared that review for the page.
-  // Never quote a reviewer whose business is behind one of the anonymous result cards.
-  // One moving line of logos under the hero: the same current clients as the gallery, in the same order.
+  // One moving line of logos under the hero: the same businesses as the gallery, in the same order.
   // Sizes are the display width and height in CSS pixels; the files in assets/img/logos are twice that.
   // `mark` means the file is a symbol with no name in it, so the name is printed beside it.
   logos: {
-    label: "Businesses we work with",
+    label: "Businesses we have built websites for",
     pause: "Pause the moving logos",
     size: {
       "kingsway-paving": [108, 43],
       gastech: [126, 37],
+      "iq-plumbing": [126, 36],
+      "true-damp": [23, 44],
+      "premier-heating": [91, 44],
+      "spray-innovations": [82, 44],
+      "aphex-heating": [114, 40],
       "ba-construction": [122, 38],
       "all-aspects-roofing": [156, 29],
       "total-wraps": [155, 30],
@@ -169,7 +192,7 @@ export const content = {
       neatify: [97, 44],
       "all-aspects-home": [168, 24],
     },
-    mark: ["mucina-external-works"],
+    mark: ["mucina-external-works", "true-damp"],
   },
 
   reviews: {
@@ -215,6 +238,31 @@ export const content = {
         trade: "Chimney Sweep",
       },
     ],
+    // Excerpts from the three reviews on our Google profile, read on 9 December 2026, with first names.
+    // All three reviewers agreed to be quoted (by phone, as reported by Jack on 10 December 2026).
+    google: {
+      label: "Our Google reviews",
+      items: [
+        { quote: "Such an amazing company, not the like corporates, honest, family run and open, always there to help and will highly recommend especially for traders. Thanks Rich and Jack.", name: "David" },
+        { quote: "Jack has been responsive, patient and collaborative throughout, and he has been willing to take feedback on board and keep refining the work until we get to the right outcome.", name: "Pedro" },
+        { quote: "Ive been using Jack's services for my company and its been great. Highly recommend", name: "Fouad" },
+      ],
+    },
+  },
+
+  // Jack's explainer video (Wistia). Jack asked for it to stay on the page (10 December 2026).
+  // It dates from November 2025 and quotes £297 a month, so the caption must keep saying what the price is
+  // now (check.mjs looks for it). It plays only when tapped; the poster is a frame from its first second.
+  video: {
+    id: "0fwrc4v07b",
+    h2: "Jack talks you through it",
+    intro: "A short walkthrough of the main moving parts: instant replies, missed calls, reviews and follow-up.",
+    play: "Play the video",
+    length: "4 min 27 s",
+    poster: "vsl-poster",
+    alt: "Jack Schofield of UK Trade Leads talking to camera",
+    title: "UK Trade Leads explainer video",
+    caption: "From November 2025, so it quotes the price at the time, £297 a month. The plan on this page is **£197 a month**.",
   },
 
   app: {

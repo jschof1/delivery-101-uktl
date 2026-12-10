@@ -152,7 +152,7 @@ const html = `<!doctype html>
   <div class="wrap">
     ${head("results", c.results.h2, c.results.intro)}
     <ul class="results">
-      ${c.results.items.map((r) => `<li class="result"><span class="result__trade">${esc(r.trade)}</span><span class="result__n">${esc(r.figure)}</span><span class="result__l">${rich(r.label)}</span><span class="result__more">${rich(r.more)}</span></li>`).join("\n      ")}
+      ${c.results.items.map((r) => `<li class="result"><span class="result__trade">${esc(r.who ? r.who + (r.where ? ", " + r.where : "") : r.trade)}</span><span class="result__n">${esc(r.figure)}</span><span class="result__l">${rich(r.label)}</span><span class="result__more">${rich(r.more)}</span>${r.quote ? `<blockquote class="result__said"><p>${esc(r.quote)}</p><footer>${esc(r.quoteBy)}</footer></blockquote>` : ""}${r.url ? `<a class="link result__site" href="${r.url}" target="_blank" rel="noopener">${esc(host(r.url))}<span class="vh"> (opens in a new tab)</span></a>` : ""}</li>`).join("\n      ")}
     </ul>
     <div class="method">
       <details><summary>${esc(c.results.method.q)}</summary><div class="details__body">${c.results.method.a.map((p) => `<p>${rich(p)}</p>`).join("")}</div></details>
@@ -168,7 +168,23 @@ const html = `<!doctype html>
       <ul class="quotes" role="list" tabindex="0" aria-label="${esc(c.reviews.h2)}">
         ${c.reviews.items.map((q) => `<li class="quote"><blockquote><p>${esc(q.quote)}</p></blockquote><p class="quote__by"><b>${esc(q.name)}</b> ${esc(q.trade)}</p></li>`).join("\n        ")}
       </ul>
-      <p class="said__rate">${gpill()}<span class="note">${esc(c.reviews.count)}</span></p>
+      <p class="said__rate">${gpill()}<span class="note">${esc(c.reviews.count)}</span></p>${c.reviews.google.items.length ? `
+      <ul class="quotes quotes--google" role="list" tabindex="0" aria-label="${esc(c.reviews.google.label)}">
+        ${c.reviews.google.items.map((q) => `<li class="quote"><blockquote><p>${esc(q.quote)}</p></blockquote><p class="quote__by"><b>${esc(q.name)}</b> Google review</p></li>`).join("\n        ")}
+      </ul>` : ""}
+    </div>
+  </div>
+</section>
+
+<section class="band band--paper" id="video" aria-labelledby="video-h">
+  <div class="wrap vid">
+    ${head("video", c.video.h2, c.video.intro)}
+    <div class="vid__frame">
+      <a class="vsl" href="https://fast.wistia.net/embed/iframe/${c.video.id}" target="_blank" rel="noopener" data-vsl="${c.video.id}" data-title="${esc(c.video.title)}">
+        <img src="/assets/img/${c.video.poster}-960.webp" srcset="/assets/img/${c.video.poster}-640.webp 640w, /assets/img/${c.video.poster}-960.webp 960w" sizes="(min-width: 900px) 600px, 92vw" width="960" height="540" alt="${esc(c.video.alt)}" loading="lazy" decoding="async">
+        <span class="vsl__play">${icon.play}<span>${esc(c.video.play)}<span class="vh">, </span><small>${esc(c.video.length)}</small></span><span class="vh"> (opens in a new tab)</span></span>
+      </a>
+      <p class="note vid__cap">${rich(c.video.caption)}</p>
     </div>
   </div>
 </section>

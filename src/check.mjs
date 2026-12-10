@@ -39,7 +39,6 @@ const banned = [
   [/—/, "em dash"],
   [/lorem ipsum|TODO|TBC/, "placeholder"],
   [/leadconnector\.com\/|apps\.apple\.com|play\.google\.com/i, "old third-party app links"],
-  [/wistia/i, "the old explainer video (it describes review filtering)"],
   [/only (the )?happy customers|filter(s|ing)? (out )?(bad|negative) reviews/i, "review gating"],
   [/(?<!aim to )repl(y|ies) (to you )?within 2 working days/i, "a reply time stated as a promise: it is a target, so say \"we aim to\""],
   [/quoted as written/i, "reviews are excerpts, so do not call them quoted as written"],
@@ -70,11 +69,18 @@ for (const f of ["assets/img/og.png", "assets/img/uktl-logo.webp", "favicon.ico"
 if (!/<meta name="robots" content="noindex, nofollow">/.test(html)) fail("The page should stay noindex: it is sent to leads, not found by search");
 
 // 5. Proof hygiene.
-// The businesses behind the result cards are on the private held-names list, so check 1 keeps them out of
-// the gallery. When a card's trade also appears in the gallery, the page must say the two do not overlap,
-// or a reader will pin the result on the wrong client.
-const overlap = c.results.items.filter((r) => c.sites.items.some((s) => `${s.trade} ${s.name}`.toLowerCase().includes(r.trade.toLowerCase())));
-if (overlap.length && !c.results.intro.includes(c.results.separate)) fail(`Result cards (${overlap.map((r) => r.trade).join(", ")}) share a trade with a gallery site, so the results intro must say "${c.results.separate}"`);
+// A result card with `who` names a client whose consent is recorded in Work OS. A card without it is anonymous:
+// its business is on the private held-names list (check 1), and its trade must not appear in the gallery, or a
+// reader will pin the result on the wrong business.
+const anonymous = c.results.items.filter((r) => !r.who);
+const overlap = anonymous.filter((r) => c.sites.items.some((s) => `${s.trade} ${s.name}`.toLowerCase().includes(r.trade.toLowerCase())));
+if (overlap.length) fail(`Anonymous result cards (${overlap.map((r) => r.trade).join(", ")}) share a trade with a gallery site`);
+for (const r of c.results.items) {
+  if (r.who && !r.url) fail(`Named result card "${r.who}" needs the client's website`);
+  if (r.quote && !(r.who && r.quoteBy)) fail(`A quote on a result card needs a named client and who said it when: "${r.quote.slice(0, 40)}..."`);
+}
+// Jack's video quotes the old price, so its caption has to state today's.
+if (/data-vsl=/.test(html) && !c.video.caption.includes("£197")) fail("The video caption must say the plan on this page is £197 a month");
 if (new Set(c.sites.items.map((s) => s.url)).size !== c.sites.items.length) fail("Duplicate site in the gallery");
 
 // 6. Logo line and quotes.
@@ -86,10 +92,11 @@ for (const site of c.sites.items) {
 for (const id of Object.keys(c.logos.size)) if (!c.sites.items.some((site) => site.id === id)) fail(`Logo "${id}" is not a gallery site`);
 // Anything that moves by itself for more than five seconds needs a way to stop it.
 if (/data-logos/.test(html) && !/class="logos__pause"/.test(html)) fail("The moving logo line needs its pause button");
+for (const q of c.reviews.google.items) if (!q.quote || !q.name) fail(`A Google review excerpt is missing its words or first name: ${JSON.stringify(q).slice(0, 80)}`);
 for (const q of c.reviews.items) if (!q.quote || !q.name || !q.trade) fail(`A quote is missing its words, name or trade: ${JSON.stringify(q).slice(0, 80)}`);
 if (new Set(c.reviews.items.map((q) => q.quote)).size !== c.reviews.items.length) fail("The same quote appears twice");
 // The quotes scroll sideways on phones, so the list must be a keyboard stop even when the script does not run.
-if (c.reviews.items.length && !/<ul class="quotes"[^>]*tabindex="0"/.test(html)) fail("The quotes list needs tabindex=\"0\" in the HTML");
+for (const ul of html.match(/<ul class="quotes[^>]*>/g) || []) if (!/tabindex="0"/.test(ul)) fail("Each quotes list needs tabindex=\"0\" in the HTML");
 // A customer saying they keep the website, or citing the guarantee, reads as our promise without its conditions.
 for (const q of c.reviews.items) if (/keep (my|the|your) (web)?site|money-back|guarantee|no contract/i.test(q.quote)) fail(`A quote talks about the guarantee, contract or keeping the website, which needs the terms beside it: "${q.quote.slice(0, 50)}..."`);
 const today = new Date().toISOString().slice(0, 10);
